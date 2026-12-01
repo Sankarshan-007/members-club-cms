@@ -1,23 +1,89 @@
-<<<<<<< HEAD
-# React + Vite
+# Members Club CMS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React-based Members Club application built with Vite, Redux Toolkit, React Router, Axios, and SCSS. The project includes member authentication, admin management, shopping cart functionality, and a CMS backend using JSON Server.
 
-Currently, two official plugins are available:
+## Technologies Used
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React.js
+- Vite
+- JavaScript (ES6)
+- Redux Toolkit
+- React Router DOM
+- Axios
+- SCSS / Sass
+- JSON Server
+- CSS3
 
-## React Compiler
+## Project Installation
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Clone the repository:
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+```bash
+git clone https://github.com/Sankarshan-007/members-club-cms.git
+```
 
-## Expanding the ESLint configuration
+Navigate to the project directory:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# members-club-cms
->>>>>>> 7564ae70d01f10ef0319abbfd5b918263b8074f2
+```bash
+cd members-club-cms
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+## Run the Project
+
+The project requires three separate terminal processes.
+
+### 1. Start React Development Server
+
+```bash
+npm run dev
+```
+
+This starts the Vite development server.
+
+### 2. Compile SCSS
+
+To compile SCSS into CSS:
+
+```bash
+npm run sass
+```
+
+Keep this terminal running if your Sass script uses watch mode.
+
+### 3. Start CMS / JSON Server
+
+```bash
+npm run server
+```
+
+This starts the backend CMS server.
+
+## Application Features
+
+- Member Registration and Login
+- Admin Authentication
+- Admin Dashboard
+- Member Profile Management
+- Shopping Cart
+- Cart Management with Redux Toolkit
+- Order Confirmation
+- API Integration using Axios
+- SCSS-based Styling
+
+## Development Notes
+
+Make sure all required servers are running before testing the application.
+
+- React frontend: Vite
+- Styling: Sass compiler
+- Backend: JSON Server / CMS
+
+---
+
+**Developed as a React practice project.**
