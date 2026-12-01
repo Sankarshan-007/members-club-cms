@@ -1,0 +1,205 @@
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { ShoppingCart, Menu, X } from "lucide-react";
+
+import { resetCart } from "../features/cart/cartSlice";
+import "../assets/css/header.css";
+
+const Header = () => {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  // Mobile menu state
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Member session
+  const [member, setMember] = useState(() => {
+    try {
+      const user = sessionStorage.getItem("loggedInUser");
+      return user ? JSON.parse(user) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  // Admin session
+  const [admin, setAdmin] = useState(() => {
+    try {
+      const user = sessionStorage.getItem("loggedInAdmin");
+      return user ? JSON.parse(user) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  // Get current member's cart
+  const { cartItems, memberId } = useSelector((state) => state.cart);
+
+  // Cart count
+  const cartCount =
+    member && String(member.id) === String(memberId)
+      ? cartItems.reduce(
+          (total, item) => total + (Number(item.quantity) || 0),
+          0,
+        )
+      : 0;
+
+  // Close mobile menu
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
+  // Update login sessions
+  useEffect(() => {
+    const updateSession = () => {
+      try {
+        const memberData = sessionStorage.getItem("loggedInUser");
+        const adminData = sessionStorage.getItem("loggedInAdmin");
+
+        const loggedMember = memberData ? JSON.parse(memberData) : null;
+
+        const loggedAdmin = adminData ? JSON.parse(adminData) : null;
+
+        setMember(loggedMember);
+        setAdmin(loggedAdmin);
+
+        if (!loggedMember) {
+          dispatch(resetCart());
+        }
+      } catch {
+        setMember(null);
+        setAdmin(null);
+        dispatch(resetCart());
+      }
+    };
+
+    window.addEventListener("memberLogin", updateSession);
+    window.addEventListener("adminLogin", updateSession);
+
+    return () => {
+      window.removeEventListener("memberLogin", updateSession);
+      window.removeEventListener("adminLogin", updateSession);
+    };
+  }, [dispatch]);
+
+  // Logout
+  const handleLogout = () => {
+    // Clear both sessions
+    sessionStorage.removeItem("loggedInUser");
+    sessionStorage.removeItem("loggedInAdmin");
+
+    // Reset Redux cart
+    dispatch(resetCart());
+
+    // Reset states
+    setMember(null);
+    setAdmin(null);
+
+    // Close mobile menu
+    closeMenu();
+
+    // Redirect to Login page
+    navigate("/login", { replace: true });
+  };
+
+  // First letter of member name
+  const firstLetter = member?.name?.trim()?.charAt(0).toUpperCase();
+
+  // Active login check
+  const isLoggedIn = member || admin;
+
+  return (
+    <header className="site-header">
+      <div className="header-container">
+        {/* Logo */}
+        <Link to="/" className="logo" onClick={closeMenu}>
+          Member<span>Club</span>
+        </Link>
+
+        {/* Mobile Menu Toggle */}
+        <button
+          type="button"
+          className="menu-toggle"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label={
+            menuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
+          aria-expanded={menuOpen}
+          aria-controls="header-navigation"
+        >
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+
+        {/* Navigation */}
+        <nav
+          id="header-navigation"
+          className={`header-nav ${menuOpen ? "active" : ""}`}
+        >
+          <Link to="/" onClick={closeMenu}>
+            Home
+          </Link>
+
+          {/* Cart - Members only */}
+          {!admin && (
+            <Link
+              to="/cart"
+              className="cart-link"
+              onClick={closeMenu}
+              aria-label={`Shopping cart with ${cartCount} items`}
+            >
+              <ShoppingCart size={23} strokeWidth={2} />
+
+              <span className="cart-count">{cartCount}</span>
+            </Link>
+          )}
+        </nav>
+
+        {/* User Section */}
+        <div className={`header-user ${menuOpen ? "active" : ""}`}>
+          {isLoggedIn ? (
+            <>
+              {/* Member Profile */}
+              {member && !admin && (
+                <Link
+                  to="/profile"
+                  className="member-avatar"
+                  title="My Profile"
+                  onClick={closeMenu}
+                >
+                  {firstLetter}
+                </Link>
+              )}
+
+              {/* Admin Label */}
+              {admin && <span className="admin-label">Admin</span>}
+
+              {/* Logout */}
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="logout-btn"
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              {/* Login */}
+              <Link to="/login" className="login-btn" onClick={closeMenu}>
+                Login
+              </Link>
+
+              {/* Registration */}
+              <Link to="/register" className="register-btn" onClick={closeMenu}>
+                Register
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default Header;

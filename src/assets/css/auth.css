@@ -1,0 +1,181 @@
+.auth-pages {
+  min-height: 100vh;
+  padding: 60px 20px;
+  background-color: #F5F5F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Poppins", sans-serif;
+}
+.auth-pages .container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.auth-pages h1 {
+  color: #111111;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.auth-pages p {
+  color: #444444;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.auth-pages form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 25px;
+}
+.auth-pages form br {
+  display: none;
+}
+.auth-pages form input {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  color: #444444;
+  background: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.3s ease;
+}
+.auth-pages form input::placeholder {
+  color: #777777;
+}
+.auth-pages form input:focus {
+  border-color: #DC2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+.auth-pages form button {
+  width: 100%;
+  padding: 14px;
+  background-color: #DC2626;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.auth-pages form button:hover {
+  background-color: #991B1B;
+}
+.auth-pages form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.auth-pages a {
+  color: #DC2626;
+  font-weight: 600;
+  text-decoration: none;
+}
+.auth-pages a:hover {
+  color: #991B1B;
+  text-decoration: underline;
+}
+
+.login-pages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 30px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.login-pages .login {
+  width: 100%;
+}
+.login-pages .login .container {
+  max-width: 480px;
+}
+.login-pages .login .login-wrapper {
+  background-color: #FFFFFF;
+  padding: 40px;
+  border-radius: 16px;
+  border: 1px solid #E5E5E5;
+  border-top: 5px solid #DC2626;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  transition: 0.3s ease;
+}
+.login-pages .login .login-wrapper:hover {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+}
+.login-pages .login .login-wrapper h1 {
+  text-align: center;
+}
+.login-pages .login .login-wrapper > p {
+  margin-top: 15px;
+  text-align: center;
+  color: #DC2626;
+  font-weight: 500;
+}
+.login-pages .admin-login .login-wrapper {
+  border-top-color: #111111;
+}
+.login-pages .admin-login form button {
+  background-color: #111111;
+}
+.login-pages .admin-login form button:hover {
+  background-color: #991B1B;
+}
+
+.registration .container {
+  max-width: 520px;
+}
+.registration .reg-wrapper {
+  background-color: #FFFFFF;
+  padding: 45px;
+  border-radius: 16px;
+  border: 1px solid #E5E5E5;
+  border-top: 5px solid #DC2626;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+.registration .reg-wrapper h1 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+.registration .reg-wrapper form {
+  margin-top: 0;
+}
+.registration .reg-wrapper > p {
+  margin-top: 20px;
+  text-align: center;
+}
+.registration .reg-wrapper > p:first-of-type {
+  color: #DC2626;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .login-pages {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .login-pages .login .container {
+    max-width: 520px;
+  }
+}
+@media (max-width: 576px) {
+  .auth-pages {
+    padding: 30px 15px;
+  }
+  .auth-pages h1 {
+    font-size: 23px;
+  }
+  .login-pages {
+    gap: 20px;
+  }
+  .login-pages .login .login-wrapper,
+  .registration .reg-wrapper {
+    padding: 25px 20px;
+  }
+}
+
+/*# sourceMappingURL=auth.css.map */

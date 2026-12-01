@@ -1,0 +1,397 @@
+.home-page {
+  width: 100%;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  background-color: #F5F5F5;
+  overflow: hidden;
+}
+.home-page .container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.home-page .home-hero {
+  padding: 90px 0;
+  background: linear-gradient(135deg, #111111, #292929);
+  text-align: center;
+}
+.home-page .home-hero .hero-tag {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #facc15;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.home-page .home-hero h1 {
+  max-width: 750px;
+  margin: 0 auto 20px;
+  color: #FFFFFF;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+.home-page .home-hero h1 span {
+  color: #facc15;
+}
+.home-page .home-hero p {
+  max-width: 620px;
+  margin: 0 auto 30px;
+  color: #cccccc;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.home-page .home-hero .hero-btn {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 7px;
+  background-color: #DC2626;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+.home-page .home-hero .hero-btn:hover {
+  background-color: #991B1B;
+  transform: translateY(-3px);
+}
+.home-page .membership-section {
+  padding: 80px 0;
+}
+.home-page .membership-section .section-heading {
+  margin-bottom: 45px;
+  text-align: center;
+  display: block;
+}
+.home-page .membership-section .section-heading span {
+  color: #DC2626;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.home-page .membership-section .section-heading h2 {
+  margin: 12px 0;
+  color: #111111;
+  font-size: 34px;
+  font-weight: 700;
+}
+.home-page .membership-section .section-heading p {
+  color: #777777;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.home-page .membership-section .membership-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  align-items: stretch;
+}
+.home-page .membership-section .membership-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background-color: #FFFFFF;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.home-page .membership-section .membership-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+.home-page .membership-section .membership-card .card-top .plan-category {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.home-page .membership-section .membership-card .card-top .card-symbol {
+  margin: 20px 0 10px;
+  font-size: 38px;
+}
+.home-page .membership-section .membership-card .card-top h3 {
+  margin-bottom: 10px;
+  font-size: 21px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.home-page .membership-section .membership-card .card-top p {
+  min-height: 65px;
+  color: #777777;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.home-page .membership-section .membership-card .card-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 20px 0;
+  padding: 18px 0;
+  border-top: 1px solid #E5E5E5;
+  border-bottom: 1px solid #E5E5E5;
+}
+.home-page .membership-section .membership-card .card-price h2 {
+  font-size: 29px;
+  font-weight: 700;
+}
+.home-page .membership-section .membership-card .card-price span {
+  color: #777777;
+  font-size: 12px;
+}
+.home-page .membership-section .membership-card .card-benefits {
+  flex: 1;
+}
+.home-page .membership-section .membership-card .card-benefits h4 {
+  margin-bottom: 18px;
+  color: #111111;
+  font-size: 14px;
+}
+.home-page .membership-section .membership-card .card-benefits ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.home-page .membership-section .membership-card .card-benefits ul li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 15px;
+  color: #444444;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.home-page .membership-section .membership-card .card-benefits .benefit-check {
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.home-page .membership-section .membership-card .membership-btn {
+  display: block;
+  width: 100%;
+  margin-top: 25px;
+  padding: 13px;
+  border-radius: 7px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+.home-page .membership-section .membership-card.gold {
+  border-color: #e6c46a;
+}
+.home-page .membership-section .membership-card.gold .plan-category {
+  background-color: #fff0c2;
+  color: #916300;
+}
+.home-page .membership-section .membership-card.gold .card-symbol,
+.home-page .membership-section .membership-card.gold .card-price h2,
+.home-page .membership-section .membership-card.gold .benefit-check {
+  color: #b8860b;
+}
+.home-page .membership-section .membership-card.gold .membership-btn {
+  background-color: #b8860b;
+  color: #FFFFFF;
+}
+.home-page .membership-section .membership-card.gold .membership-btn:hover {
+  background-color: #8d6508;
+}
+.home-page .membership-section .membership-card.silver {
+  border-color: #c7cdd4;
+}
+.home-page .membership-section .membership-card.silver .plan-category {
+  background-color: #e9edf1;
+  color: #58616b;
+}
+.home-page .membership-section .membership-card.silver .card-symbol,
+.home-page .membership-section .membership-card.silver .card-price h2,
+.home-page .membership-section .membership-card.silver .benefit-check {
+  color: #68717d;
+}
+.home-page .membership-section .membership-card.silver .membership-btn {
+  background-color: #68717d;
+  color: #FFFFFF;
+}
+.home-page .membership-section .membership-card.silver .membership-btn:hover {
+  background-color: #444c56;
+}
+.home-page .membership-section .membership-card.green {
+  border-color: #a8d8b5;
+}
+.home-page .membership-section .membership-card.green .plan-category {
+  background-color: #e0f3e5;
+  color: #267a40;
+}
+.home-page .membership-section .membership-card.green .card-symbol,
+.home-page .membership-section .membership-card.green .card-price h2,
+.home-page .membership-section .membership-card.green .benefit-check {
+  color: #27834a;
+}
+.home-page .membership-section .membership-card.green .membership-btn {
+  background-color: #27834a;
+  color: #FFFFFF;
+}
+.home-page .membership-section .membership-card.green .membership-btn:hover {
+  background-color: #185d32;
+}
+.home-page .home-footer {
+  padding: 22px 0;
+  background-color: #111111;
+  text-align: center;
+}
+.home-page .home-footer p {
+  margin: 0;
+  color: #cccccc;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 1100px) {
+  .home-page .membership-section .membership-grid {
+    gap: 18px;
+  }
+  .home-page .membership-section .membership-card {
+    padding: 22px;
+  }
+}
+@media (max-width: 900px) {
+  .home-page .home-hero {
+    padding: 75px 0;
+  }
+  .home-page .home-hero h1 {
+    font-size: 40px;
+  }
+  .home-page .membership-section {
+    padding: 65px 0;
+  }
+  .home-page .membership-section .membership-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .home-page .membership-section .membership-card {
+    padding: 25px;
+  }
+}
+@media (max-width: 600px) {
+  .home-page .container {
+    width: 92%;
+  }
+  .home-page .home-hero {
+    padding: 65px 0;
+  }
+  .home-page .home-hero .hero-tag {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+  .home-page .home-hero h1 {
+    font-size: 32px;
+    line-height: 1.35;
+  }
+  .home-page .home-hero p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+  }
+  .home-page .home-hero .hero-btn {
+    padding: 12px 23px;
+    font-size: 13px;
+  }
+  .home-page .membership-section {
+    padding: 55px 0;
+  }
+  .home-page .membership-section .section-heading {
+    margin-bottom: 30px;
+  }
+  .home-page .membership-section .section-heading span {
+    font-size: 10px;
+  }
+  .home-page .membership-section .section-heading h2 {
+    font-size: 26px;
+  }
+  .home-page .membership-section .section-heading p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .home-page .membership-section .membership-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 430px;
+    margin: 0 auto;
+  }
+  .home-page .membership-section .membership-card {
+    padding: 24px;
+  }
+  .home-page .membership-section .membership-card:hover {
+    transform: translateY(-4px);
+  }
+  .home-page .membership-section .membership-card .card-top .card-symbol {
+    font-size: 34px;
+  }
+  .home-page .membership-section .membership-card .card-top h3 {
+    font-size: 19px;
+  }
+  .home-page .membership-section .membership-card .card-top p {
+    min-height: auto;
+  }
+  .home-page .membership-section .membership-card .card-price {
+    margin: 17px 0;
+    padding: 15px 0;
+  }
+  .home-page .membership-section .membership-card .card-price h2 {
+    font-size: 26px;
+  }
+  .home-page .membership-section .membership-card .card-benefits h4 {
+    margin-bottom: 14px;
+  }
+  .home-page .membership-section .membership-card .card-benefits ul li {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .home-page .membership-section .membership-card .membership-btn {
+    margin-top: 18px;
+  }
+  .home-page .home-footer {
+    padding: 18px 0;
+  }
+  .home-page .home-footer p {
+    font-size: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .home-page .container {
+    width: 94%;
+  }
+  .home-page .home-hero {
+    padding: 50px 0;
+  }
+  .home-page .home-hero h1 {
+    font-size: 27px;
+  }
+  .home-page .home-hero p {
+    font-size: 12px;
+  }
+  .home-page .membership-section {
+    padding: 40px 0;
+  }
+  .home-page .membership-section .section-heading h2 {
+    font-size: 23px;
+  }
+  .home-page .membership-section .membership-card {
+    padding: 19px;
+  }
+  .home-page .membership-section .membership-card .card-top h3 {
+    font-size: 17px;
+  }
+  .home-page .membership-section .membership-card .card-price h2 {
+    font-size: 24px;
+  }
+}
+
+/*# sourceMappingURL=home.css.map */

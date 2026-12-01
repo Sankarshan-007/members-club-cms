@@ -1,0 +1,433 @@
+@use "var" as *;
+
+/* ==============================
+   ARCHIVE PAGE
+============================== */
+
+.archive-page {
+  padding-top: 35px;
+  padding-bottom: 50px;
+
+  // Header
+  .archive-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+
+    .archive-heading-content {
+      max-width: 650px;
+    }
+
+    .archive-eyebrow {
+      display: inline-block;
+      color: $primary-color;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: $secondary-color;
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+
+    p {
+      color: $light-text;
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0;
+    }
+  }
+
+  // Back button
+  .back-dashboard {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: $secondary-color;
+    color: $white-color;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.3s ease;
+
+    &:hover {
+      background: $primary-color;
+      color: $white-color;
+    }
+  }
+
+  // Summary
+  .archive-summary {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    background: $white-color;
+    padding: 22px 25px;
+    border: 1px solid $border-color;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    max-width: 340px;
+
+    .archive-summary-icon {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fef2f2;
+      color: $primary-color;
+      border-radius: 10px;
+      font-size: 25px;
+    }
+
+    p {
+      color: $light-text;
+      font-size: 13px;
+      margin: 0 0 5px;
+    }
+
+    h2 {
+      color: $secondary-color;
+      font-size: 27px;
+      margin: 0;
+    }
+  }
+
+  // Search toolbar
+  .archive-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+
+    .archive-search {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 450px;
+      padding: 0 15px;
+      background: $white-color;
+      border: 1px solid $border-color;
+      border-radius: 8px;
+      transition: 0.3s ease;
+
+      &:focus-within {
+        border-color: $primary-color;
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+      }
+
+      span {
+        color: #999;
+        font-size: 23px;
+      }
+
+      input {
+        width: 100%;
+        height: 46px;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: $secondary-color;
+        font-size: 13px;
+      }
+    }
+
+    .archive-result-count {
+      color: $light-text;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+  }
+
+  // Member grid
+  .archive-members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+  }
+
+  // Member card
+  .archive-member-card {
+    background: $white-color;
+    border: 1px solid $border-color;
+    border-radius: 12px;
+    padding: 22px;
+    transition: 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      border-color: #fca5a5;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    .archive-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .archive-avatar {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: $secondary-color;
+      color: $white-color;
+      border-radius: 50%;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .archive-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #fef2f2;
+      color: $primary-color;
+      padding: 7px 11px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 600;
+
+      span {
+        width: 7px;
+        height: 7px;
+        background: $primary-color;
+        border-radius: 50%;
+      }
+    }
+
+    .archive-member-details {
+      min-width: 0;
+      margin-bottom: 20px;
+
+      h3 {
+        color: $secondary-color;
+        font-size: 18px;
+        margin: 0 0 7px;
+        overflow-wrap: anywhere;
+      }
+
+      p {
+        color: $light-text;
+        font-size: 13px;
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    .archive-member-id {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 0;
+      border-top: 1px solid $border-color;
+      border-bottom: 1px solid $border-color;
+      margin-bottom: 18px;
+
+      span {
+        color: #888;
+        font-size: 12px;
+      }
+
+      strong {
+        color: $secondary-color;
+        font-size: 13px;
+      }
+    }
+
+    // Restore button
+    .archive-actions {
+      button {
+        width: 100%;
+        min-height: 43px;
+        background: $secondary-color;
+        color: $white-color;
+        border: none;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s ease;
+
+        &:hover {
+          background: $primary-color;
+        }
+
+        span {
+          font-size: 17px;
+          margin-right: 6px;
+        }
+      }
+    }
+  }
+
+  // Empty state
+  .empty-archive {
+    text-align: center;
+    background: $white-color;
+    border: 1px dashed $border-color;
+    border-radius: 12px;
+    padding: 55px 20px;
+
+    .empty-archive-icon {
+      width: 65px;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      background: #fef2f2;
+      color: $primary-color;
+      border-radius: 50%;
+      font-size: 30px;
+    }
+
+    h3 {
+      color: $secondary-color;
+      font-size: 20px;
+      margin: 0 0 10px;
+    }
+
+    p {
+      color: $light-text;
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 420px;
+      margin: 0 auto 20px;
+    }
+
+    a,
+    button {
+      display: inline-block;
+      background: $primary-color;
+      color: $white-color;
+      text-decoration: none;
+      border: none;
+      border-radius: 7px;
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  }
+
+  // Loading and error
+  .archive-message,
+  .archive-error {
+    text-align: center;
+    padding: 45px 20px;
+    background: $white-color;
+    border-radius: 12px;
+
+    p {
+      color: $light-text;
+      font-size: 14px;
+    }
+  }
+
+  .archive-loader {
+    width: 35px;
+    height: 35px;
+    margin: 0 auto 15px;
+    border: 3px solid $border-color;
+    border-top-color: $primary-color;
+    border-radius: 50%;
+    animation: archiveSpin 0.8s linear infinite;
+  }
+
+  .archive-error {
+    h3 {
+      color: $primary-color;
+    }
+
+    button {
+      background: $secondary-color;
+      color: $white-color;
+      border: none;
+      border-radius: 7px;
+      padding: 11px 20px;
+      cursor: pointer;
+    }
+  }
+}
+
+// Loader animation
+@keyframes archiveSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+  .archive-page {
+    padding-top: 25px;
+
+    .archive-heading {
+      align-items: flex-start;
+      flex-direction: column;
+
+      h1 {
+        font-size: 27px;
+      }
+    }
+
+    .archive-toolbar {
+      align-items: stretch;
+      flex-direction: column;
+
+      .archive-search {
+        max-width: 100%;
+      }
+
+      .archive-result-count {
+        text-align: right;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .archive-page {
+    .archive-heading h1 {
+      font-size: 24px;
+    }
+
+    .archive-summary {
+      max-width: 100%;
+      padding: 17px;
+    }
+
+    .archive-members-grid {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .archive-member-card {
+      padding: 18px;
+    }
+
+    .back-dashboard {
+      width: 100%;
+    }
+  }
+}

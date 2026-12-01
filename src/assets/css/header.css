@@ -1,0 +1,201 @@
+.site-header {
+  position: relative;
+  z-index: 100;
+  width: 100%;
+  background: #111111;
+  padding: 15px 5%;
+  color: #FFFFFF;
+}
+.site-header .header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.site-header .logo {
+  flex-shrink: 0;
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-header .logo span {
+  color: #DC2626;
+}
+.site-header .header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+.site-header .header-nav a {
+  position: relative;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+.site-header .header-nav a:hover {
+  color: #DC2626;
+}
+.site-header .header-user {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-shrink: 0;
+}
+.site-header .member-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #DC2626;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+.site-header .logout-btn,
+.site-header .login-btn {
+  background: #DC2626;
+  color: #FFFFFF;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+.site-header .logout-btn:hover,
+.site-header .login-btn:hover {
+  background: #991B1B;
+}
+.site-header .register-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #DC2626;
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+.site-header .register-btn:hover {
+  background: #991B1B;
+}
+.site-header .menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .site-header {
+    padding: 15px 3%;
+  }
+  .site-header .header-container {
+    gap: 18px;
+  }
+  .site-header .header-nav {
+    gap: 20px;
+  }
+  .site-header .header-user {
+    gap: 10px;
+  }
+}
+@media (max-width: 768px) {
+  .site-header {
+    padding: 13px 4%;
+  }
+  .site-header .header-container {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .site-header .logo {
+    font-size: 22px;
+  }
+  .site-header .menu-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+  .site-header .header-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    order: 3;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  .site-header .header-nav a {
+    width: 100%;
+    padding: 12px 5px;
+  }
+  .site-header .header-nav.active {
+    display: flex;
+  }
+  .site-header .header-user {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    order: 4;
+    padding: 15px 0 5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  .site-header .header-user.active {
+    display: flex;
+  }
+  .site-header .header-user .member-avatar {
+    align-self: flex-start;
+  }
+  .site-header .header-user .login-btn,
+  .site-header .header-user .logout-btn,
+  .site-header .header-user .register-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+@media (max-width: 480px) {
+  .site-header {
+    padding: 12px 4%;
+  }
+  .site-header .logo {
+    font-size: 20px;
+  }
+  .site-header .menu-toggle {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+  .site-header .header-nav a {
+    font-size: 13px;
+  }
+  .site-header .header-user {
+    font-size: 13px;
+  }
+}
+
+/*# sourceMappingURL=header.css.map */
