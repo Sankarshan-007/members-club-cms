@@ -8,203 +8,240 @@
 .thank-you-page {
   min-height: 100vh;
   padding: 70px 20px;
-  background: linear-gradient(135deg, $body-bg);
   display: flex;
   justify-content: center;
   align-items: center;
+  background: linear-gradient(135deg, #f8fafc, #f1f1f1);
   font-family: $primary-font;
 
-  .thank-you-container {
+  .thank-you-card {
     width: 100%;
     max-width: 780px;
     padding: 50px;
     background: $card-bg;
     border: 1px solid $border-color;
-    border-radius: 16px;
+    border-radius: 18px;
     box-shadow: 0 15px 50px rgba(0, 0, 0, 0.07);
     text-align: center;
     animation: fadeUp 0.7s ease both;
+  }
 
-    // =====================================
-    // SUCCESS ICON
-    // =====================================
+  // SUCCESS ICON
 
-    .success-icon {
-      width: 95px;
-      height: 95px;
-      margin: 0 auto 25px;
+  .thank-you-success-icon {
+    width: 95px;
+    height: 95px;
+    margin: 0 auto 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #16a34a;
+    box-shadow: 0 0 0 10px rgba(22, 163, 74, 0.07);
+    animation: successPop 0.7s ease 0.2s both;
+  }
+
+  // HEADING
+
+  .thank-you-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 7px 16px;
+    border-radius: 30px;
+    background: rgba($primary-color, 0.08);
+    color: $primary-color;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  h1 {
+    margin-bottom: 12px;
+    color: $heading-color;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+
+  .thank-you-message {
+    max-width: 500px;
+    margin: 0 auto;
+    color: $light-text;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  // ORDER INFORMATION
+
+  .thank-you-order-info {
+    margin: 35px 0;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    background: $body-bg;
+    border: 1px solid $border-color;
+    border-radius: 12px;
+    text-align: left;
+
+    > div {
       display: flex;
-      justify-content: center;
-      align-items: center;
-      border-radius: 50%;
-      background: #dcfce7;
-      color: #16a34a;
-      font-size: 45px;
-      box-shadow: 0 0 0 10px rgba(22, 163, 74, 0.07);
-      animation: successPop 0.7s ease 0.2s both;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
     }
 
-    // =====================================
-    // HEADING
-    // =====================================
-
-    h1 {
-      margin-bottom: 12px;
-      color: $heading-color;
-      font-size: 34px;
-      font-weight: 700;
-      letter-spacing: -1px;
-    }
-
-    > p {
-      max-width: 500px;
-      margin: 0 auto;
+    span {
       color: $light-text;
-      font-size: 15px;
-      line-height: 1.8;
+      font-size: 13px;
     }
 
-    // =====================================
-    // ORDER INFORMATION
-    // =====================================
-
-    .order-info {
-      margin: 35px 0;
-      padding: 25px 28px;
-      background: $body-bg;
-      border: 1px solid $border-color;
-      border-radius: 12px;
-      text-align: left;
-
-      p {
-        margin-bottom: 16px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 15px;
-        color: $light-text;
-        font-size: 14px;
-
-        &:last-child {
-          margin-bottom: 0;
-        }
-      }
-
-      strong {
-        color: $secondary-color;
-        font-weight: 600;
-      }
+    strong {
+      color: $secondary-color;
+      font-size: 14px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
     }
 
-    // =====================================
-    // ORDER ITEMS
-    // =====================================
+    .order-confirmed {
+      color: #16a34a;
+      text-transform: capitalize;
+    }
+  }
 
-    .order-items {
-      margin: 35px 0;
-      text-align: left;
+  // PURCHASED MEMBERSHIPS
 
-      h3 {
-        margin-bottom: 20px;
-        color: $heading-color;
-        font-size: 20px;
-        font-weight: 700;
-      }
+  .thank-you-products {
+    margin: 35px 0;
+    text-align: left;
 
-      .order-item {
-        padding: 18px 15px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 20px;
-        border-bottom: 1px solid $border-color;
-        transition: all 0.3s ease;
+    h3 {
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: $heading-color;
+      font-size: 20px;
+      font-weight: 700;
 
-        &:hover {
-          background: rgba($primary-color, 0.035);
-          border-radius: $border-radius;
-          padding-left: 20px;
-        }
-
-        &:last-child {
-          border-bottom: 0;
-        }
-
-        span {
-          color: $text-color;
-          font-size: 14px;
-        }
-
-        strong {
-          color: $heading-color;
-          font-size: 14px;
-          font-weight: 600;
-        }
+      svg {
+        color: $primary-color;
       }
     }
 
-    // =====================================
-    // ORDER TOTAL
-    // =====================================
-
-    .order-total {
-      margin-top: 25px;
-      padding: 22px 25px;
+    .thank-you-product {
+      padding: 18px 15px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 15px;
-      background: rgba($primary-color, 0.06);
-      border: 1px solid rgba($primary-color, 0.12);
-      border-radius: 12px;
-      color: $primary-color;
-      font-size: 21px;
-      font-weight: 700;
-    }
+      gap: 20px;
+      border-bottom: 1px solid $border-color;
+      transition: background 0.3s ease, padding 0.3s ease;
 
-    // =====================================
-    // ACTION BUTTONS
-    // =====================================
-
-    .thank-you-actions {
-      margin-top: 35px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-
-      a {
-        min-width: 185px;
-        padding: 15px 25px;
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        border: 1px solid $button-bg;
+      &:hover {
+        padding-left: 20px;
+        background: rgba($primary-color, 0.035);
         border-radius: $border-radius;
-        background: $button-bg;
-        color: $button-text;
+      }
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      h4 {
+        margin-bottom: 6px;
+        color: $heading-color;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      span {
+        color: $light-text;
+        font-size: 13px;
+      }
+
+      strong {
+        color: $heading-color;
         font-size: 14px;
         font-weight: 600;
-        text-decoration: none;
-        transition: all 0.3s ease;
-
-        &:hover {
-          background: $button-hover;
-          border-color: $button-hover;
-          transform: translateY(-4px);
-          box-shadow: 0 8px 20px rgba($primary-color, 0.2);
-        }
-
-        &:active {
-          transform: translateY(0);
-        }
-
-        &:focus-visible {
-          outline: 3px solid rgba($primary-color, 0.3);
-          outline-offset: 4px;
-        }
+        white-space: nowrap;
       }
+    }
+  }
+
+  // GRAND TOTAL
+
+  .thank-you-total {
+    margin-top: 25px;
+    padding: 22px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: rgba($primary-color, 0.06);
+    border: 1px solid rgba($primary-color, 0.15);
+    border-radius: 12px;
+
+    span {
+      color: $secondary-color;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    h2 {
+      color: $primary-color;
+      font-size: 25px;
+      font-weight: 700;
+    }
+  }
+
+  // ACTION BUTTONS
+
+  .thank-you-home-btn {
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px 25px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid $button-bg;
+    border-radius: $border-radius;
+    background: $button-bg;
+    color: $button-text;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: $button-hover;
+      border-color: $button-hover;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba($primary-color, 0.2);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba($primary-color, 0.3);
+      outline-offset: 4px;
+    }
+  }
+
+  .thank-you-continue-link {
+    margin-top: 18px;
+    display: inline-block;
+    color: $light-text;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $primary-color;
     }
   }
 }
@@ -242,85 +279,92 @@
 }
 
 // =========================================
-// RESPONSIVE DESIGN
+// TABLET RESPONSIVE
 // =========================================
 
 @media (max-width: 768px) {
   .thank-you-page {
     padding: 40px 18px;
 
-    .thank-you-container {
+    .thank-you-card {
       padding: 35px 25px;
+    }
 
-      h1 {
-        font-size: 29px;
-      }
+    h1 {
+      font-size: 29px;
+    }
 
-      .order-info {
-        padding: 22px;
-      }
+    .thank-you-order-info {
+      padding: 22px;
     }
   }
 }
+
+// =========================================
+// MOBILE RESPONSIVE
+// =========================================
 
 @media (max-width: 576px) {
   .thank-you-page {
     padding: 25px 12px;
 
-    .thank-you-container {
+    .thank-you-card {
       padding: 30px 18px;
       border-radius: 12px;
+    }
 
-      .success-icon {
-        width: 75px;
-        height: 75px;
-        font-size: 36px;
+    .thank-you-success-icon {
+      width: 75px;
+      height: 75px;
+
+      svg {
+        width: 45px;
+        height: 45px;
       }
+    }
 
-      h1 {
-        font-size: 25px;
-        letter-spacing: -0.5px;
-      }
+    h1 {
+      font-size: 25px;
+      letter-spacing: -0.5px;
+    }
 
-      > p {
-        font-size: 14px;
-      }
+    .thank-you-message {
+      font-size: 14px;
+    }
 
-      .order-info {
-        padding: 18px;
+    .thank-you-order-info {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 18px;
+    }
 
-        p {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 5px;
-        }
-      }
-
-      .order-items {
-        h3 {
-          font-size: 18px;
-        }
-
-        .order-item {
-          padding: 15px 10px;
-          align-items: flex-start;
-          flex-direction: column;
-          gap: 8px;
-        }
-      }
-
-      .order-total {
-        padding: 18px 15px;
+    .thank-you-products {
+      h3 {
         font-size: 18px;
       }
 
-      .thank-you-actions {
+      .thank-you-product {
+        padding: 15px 10px;
+        align-items: flex-start;
         flex-direction: column;
-
-        a {
-          width: 100%;
-        }
+        gap: 10px;
       }
+    }
+
+    .thank-you-total {
+      padding: 18px 15px;
+
+      span {
+        font-size: 14px;
+      }
+
+      h2 {
+        font-size: 21px;
+      }
+    }
+
+    .thank-you-home-btn {
+      padding: 14px 18px;
     }
   }
 }

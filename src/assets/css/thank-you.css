@@ -1,112 +1,142 @@
 .thank-you-page {
   min-height: 100vh;
   padding: 70px 20px;
-  background: linear-gradient(135deg, #F5F5F5);
   display: flex;
   justify-content: center;
   align-items: center;
+  background: linear-gradient(135deg, #f8fafc, #f1f1f1);
   font-family: "Poppins", sans-serif;
 }
-.thank-you-page .thank-you-container {
+.thank-you-page .thank-you-card {
   width: 100%;
   max-width: 780px;
   padding: 50px;
   background: #FFFFFF;
   border: 1px solid #E5E5E5;
-  border-radius: 16px;
+  border-radius: 18px;
   box-shadow: 0 15px 50px rgba(0, 0, 0, 0.07);
   text-align: center;
   animation: fadeUp 0.7s ease both;
 }
-.thank-you-page .thank-you-container .success-icon {
+.thank-you-page .thank-you-success-icon {
   width: 95px;
   height: 95px;
-  margin: 0 auto 25px;
+  margin: 0 auto 22px;
   display: flex;
   justify-content: center;
   align-items: center;
   border-radius: 50%;
   background: #dcfce7;
   color: #16a34a;
-  font-size: 45px;
   box-shadow: 0 0 0 10px rgba(22, 163, 74, 0.07);
   animation: successPop 0.7s ease 0.2s both;
 }
-.thank-you-page .thank-you-container h1 {
+.thank-you-page .thank-you-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 7px 16px;
+  border-radius: 30px;
+  background: rgba(220, 38, 38, 0.08);
+  color: #DC2626;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+.thank-you-page h1 {
   margin-bottom: 12px;
   color: #111111;
   font-size: 34px;
   font-weight: 700;
   letter-spacing: -1px;
 }
-.thank-you-page .thank-you-container > p {
+.thank-you-page .thank-you-message {
   max-width: 500px;
   margin: 0 auto;
   color: #777777;
   font-size: 15px;
   line-height: 1.8;
 }
-.thank-you-page .thank-you-container .order-info {
+.thank-you-page .thank-you-order-info {
   margin: 35px 0;
-  padding: 25px 28px;
+  padding: 25px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
   background: #F5F5F5;
   border: 1px solid #E5E5E5;
   border-radius: 12px;
   text-align: left;
 }
-.thank-you-page .thank-you-container .order-info p {
-  margin-bottom: 16px;
+.thank-you-page .thank-you-order-info > div {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.thank-you-page .thank-you-order-info span {
   color: #777777;
-  font-size: 14px;
+  font-size: 13px;
 }
-.thank-you-page .thank-you-container .order-info p:last-child {
-  margin-bottom: 0;
-}
-.thank-you-page .thank-you-container .order-info strong {
+.thank-you-page .thank-you-order-info strong {
   color: #111111;
+  font-size: 14px;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
-.thank-you-page .thank-you-container .order-items {
+.thank-you-page .thank-you-order-info .order-confirmed {
+  color: #16a34a;
+  text-transform: capitalize;
+}
+.thank-you-page .thank-you-products {
   margin: 35px 0;
   text-align: left;
 }
-.thank-you-page .thank-you-container .order-items h3 {
-  margin-bottom: 20px;
+.thank-you-page .thank-you-products h3 {
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: #111111;
   font-size: 20px;
   font-weight: 700;
 }
-.thank-you-page .thank-you-container .order-items .order-item {
+.thank-you-page .thank-you-products h3 svg {
+  color: #DC2626;
+}
+.thank-you-page .thank-you-products .thank-you-product {
   padding: 18px 15px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
   border-bottom: 1px solid #E5E5E5;
-  transition: all 0.3s ease;
+  transition: background 0.3s ease, padding 0.3s ease;
 }
-.thank-you-page .thank-you-container .order-items .order-item:hover {
+.thank-you-page .thank-you-products .thank-you-product:hover {
+  padding-left: 20px;
   background: rgba(220, 38, 38, 0.035);
   border-radius: 8px;
-  padding-left: 20px;
 }
-.thank-you-page .thank-you-container .order-items .order-item:last-child {
+.thank-you-page .thank-you-products .thank-you-product:last-child {
   border-bottom: 0;
 }
-.thank-you-page .thank-you-container .order-items .order-item span {
-  color: #444444;
-  font-size: 14px;
+.thank-you-page .thank-you-products .thank-you-product h4 {
+  margin-bottom: 6px;
+  color: #111111;
+  font-size: 15px;
+  font-weight: 600;
 }
-.thank-you-page .thank-you-container .order-items .order-item strong {
+.thank-you-page .thank-you-products .thank-you-product span {
+  color: #777777;
+  font-size: 13px;
+}
+.thank-you-page .thank-you-products .thank-you-product strong {
   color: #111111;
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
 }
-.thank-you-page .thank-you-container .order-total {
+.thank-you-page .thank-you-total {
   margin-top: 25px;
   padding: 22px 25px;
   display: flex;
@@ -114,22 +144,22 @@
   align-items: center;
   gap: 15px;
   background: rgba(220, 38, 38, 0.06);
-  border: 1px solid rgba(220, 38, 38, 0.12);
+  border: 1px solid rgba(220, 38, 38, 0.15);
   border-radius: 12px;
+}
+.thank-you-page .thank-you-total span {
+  color: #111111;
+  font-size: 16px;
+  font-weight: 600;
+}
+.thank-you-page .thank-you-total h2 {
   color: #DC2626;
-  font-size: 21px;
+  font-size: 25px;
   font-weight: 700;
 }
-.thank-you-page .thank-you-container .thank-you-actions {
-  margin-top: 35px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-.thank-you-page .thank-you-container .thank-you-actions a {
-  min-width: 185px;
+.thank-you-page .thank-you-home-btn {
+  width: 100%;
+  margin-top: 30px;
   padding: 15px 25px;
   display: inline-flex;
   justify-content: center;
@@ -143,18 +173,30 @@
   text-decoration: none;
   transition: all 0.3s ease;
 }
-.thank-you-page .thank-you-container .thank-you-actions a:hover {
+.thank-you-page .thank-you-home-btn:hover {
   background: #991B1B;
   border-color: #991B1B;
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(220, 38, 38, 0.2);
 }
-.thank-you-page .thank-you-container .thank-you-actions a:active {
+.thank-you-page .thank-you-home-btn:active {
   transform: translateY(0);
 }
-.thank-you-page .thank-you-container .thank-you-actions a:focus-visible {
+.thank-you-page .thank-you-home-btn:focus-visible {
   outline: 3px solid rgba(220, 38, 38, 0.3);
   outline-offset: 4px;
+}
+.thank-you-page .thank-you-continue-link {
+  margin-top: 18px;
+  display: inline-block;
+  color: #777777;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.thank-you-page .thank-you-continue-link:hover {
+  color: #DC2626;
 }
 
 @keyframes fadeUp {
@@ -184,13 +226,13 @@
   .thank-you-page {
     padding: 40px 18px;
   }
-  .thank-you-page .thank-you-container {
+  .thank-you-page .thank-you-card {
     padding: 35px 25px;
   }
-  .thank-you-page .thank-you-container h1 {
+  .thank-you-page h1 {
     font-size: 29px;
   }
-  .thank-you-page .thank-you-container .order-info {
+  .thank-you-page .thank-you-order-info {
     padding: 22px;
   }
 }
@@ -198,48 +240,50 @@
   .thank-you-page {
     padding: 25px 12px;
   }
-  .thank-you-page .thank-you-container {
+  .thank-you-page .thank-you-card {
     padding: 30px 18px;
     border-radius: 12px;
   }
-  .thank-you-page .thank-you-container .success-icon {
+  .thank-you-page .thank-you-success-icon {
     width: 75px;
     height: 75px;
-    font-size: 36px;
   }
-  .thank-you-page .thank-you-container h1 {
+  .thank-you-page .thank-you-success-icon svg {
+    width: 45px;
+    height: 45px;
+  }
+  .thank-you-page h1 {
     font-size: 25px;
     letter-spacing: -0.5px;
   }
-  .thank-you-page .thank-you-container > p {
+  .thank-you-page .thank-you-message {
     font-size: 14px;
   }
-  .thank-you-page .thank-you-container .order-info {
+  .thank-you-page .thank-you-order-info {
+    grid-template-columns: 1fr;
+    gap: 18px;
     padding: 18px;
   }
-  .thank-you-page .thank-you-container .order-info p {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-  }
-  .thank-you-page .thank-you-container .order-items h3 {
+  .thank-you-page .thank-you-products h3 {
     font-size: 18px;
   }
-  .thank-you-page .thank-you-container .order-items .order-item {
+  .thank-you-page .thank-you-products .thank-you-product {
     padding: 15px 10px;
     align-items: flex-start;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
-  .thank-you-page .thank-you-container .order-total {
+  .thank-you-page .thank-you-total {
     padding: 18px 15px;
-    font-size: 18px;
   }
-  .thank-you-page .thank-you-container .thank-you-actions {
-    flex-direction: column;
+  .thank-you-page .thank-you-total span {
+    font-size: 14px;
   }
-  .thank-you-page .thank-you-container .thank-you-actions a {
-    width: 100%;
+  .thank-you-page .thank-you-total h2 {
+    font-size: 21px;
+  }
+  .thank-you-page .thank-you-home-btn {
+    padding: 14px 18px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

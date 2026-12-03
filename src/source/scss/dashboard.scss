@@ -1,412 +1,810 @@
+
 @use "var" as *;
-@use "archive";
 
 // ========================================
-// ADMIN DASHBOARD
+// DASHBOARD BASE
 // ========================================
 
 .admin-dashboard {
   width: 100%;
   min-height: 100vh;
-  padding: 40px 20px;
-  background-color: $body-bg;
+  background: $body-bg;
+  color: $text-color;
+  font-family: $primary-font;
+  font-size: 14px;
+  line-height: 1.6;
 
-  .admin-dashboard-members {
-    max-width: 1200px;
-    margin: 0 auto;
-
-    h1 {
-      font-size: 30px;
-      font-weight: 700;
-      color: $heading-color;
-      margin-bottom: 10px;
-    }
-
-    h4 {
-      font-size: 16px;
-      font-weight: 500;
-      color: $text-color;
-      margin-bottom: 25px;
-    }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
   }
-}
 
-// ========================================
-// DASHBOARD TOP
-// ========================================
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
 
-.dashboard-top,
-.section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-bottom: 25px;
-}
+  button {
+    cursor: pointer;
+  }
 
-.dashboard-subtitle {
-  display: inline-block;
-  margin-bottom: 8px;
-  color: $primary-color;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
+  img {
+    display: block;
+    max-width: 100%;
+  }
 
-.section-heading {
-  h2 {
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
     margin: 0;
-    color: $heading-color;
-    font-size: 24px;
-  }
-}
-
-.member-count {
-  padding: 8px 14px;
-  border-radius: 20px;
-  background-color: rgba(220, 38, 38, 0.1);
-  color: $primary-color;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-// ========================================
-// COMMON BUTTONS
-// ========================================
-
-.archive-page-link,
-.back-dashboard {
-  display: inline-block;
-  padding: 12px 20px;
-  border-radius: 7px;
-  background-color: $primary-color;
-  color: $white-color;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: 0.3s ease;
-
-  &:hover {
-    background-color: $accent-color;
-    transform: translateY(-2px);
   }
 }
 
 // ========================================
-// MEMBER FORM
+// DASHBOARD LAYOUT
 // ========================================
 
-.member-form {
-  width: 100%;
-  margin-bottom: 40px;
-  padding: 30px;
-  background-color: $card-bg;
-  border: 1px solid $border-color;
-  border-radius: 14px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+.admin-dashboard {
+  .dashboard-layout {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+    position: relative;
+  }
+}
 
-  .form-heading {
+// ========================================
+// SIDEBAR
+// ========================================
+
+.admin-dashboard {
+  .dashboard-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    z-index: 100;
+
+    width: 260px;
+    min-width: 260px;
+    height: 100vh;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px 18px;
+
+    background: $dark-bg;
+    color: $white-color;
+
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar-brand {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 28px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid $border-color;
-
-    .form-subtitle {
-      display: inline-block;
-      margin-bottom: 8px;
-      color: $primary-color;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-    }
+    gap: 12px;
+    padding: 0 8px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 
     h2 {
-      margin-bottom: 6px;
-      color: $heading-color;
-      font-size: 24px;
+      color: $white-color;
+      font-size: 19px;
       font-weight: 700;
     }
 
-    p {
-      margin: 0;
-      color: $light-text;
-      font-size: 13px;
-    }
-
-    .form-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 55px;
-      height: 55px;
-      flex-shrink: 0;
-      border-radius: 12px;
-      background-color: rgba(220, 38, 38, 0.1);
-      color: $primary-color;
-      font-size: 25px;
+    span {
+      display: block;
+      margin-top: 3px;
+      color: #aaa;
+      font-size: 12px;
     }
   }
 
-  .form-fields {
+  .brand-logo {
+    width: 42px;
+    height: 42px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: $primary-color;
+    color: $white-color;
+    font-size: 22px;
+    font-weight: 700;
+  }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
+  .sidebar-menu {
+    flex: 1;
+    padding-top: 30px;
+  }
 
-      label {
-        color: $heading-color;
-        font-size: 14px;
-        font-weight: 600;
-      }
+  .sidebar-menu-title {
+    display: block;
+    margin: 0 10px 14px;
+    color: #858585;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+  }
 
-      input,
-      select,
-      textarea {
-        width: 100%;
-        padding: 13px 15px;
-        border: 1px solid $border-color;
-        border-radius: 8px;
-        outline: none;
-        background-color: $body-bg;
-        color: $text-color;
-        font-family: $primary-font;
-        font-size: 13px;
-        transition: 0.3s ease;
+  .sidebar-link {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 7px;
+    padding: 13px 12px;
+    border: 0;
+    border-radius: $border-radius;
+    background: transparent;
+    color: #c4c4c4;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.25s ease;
 
-        &::placeholder {
-          color: $light-text;
-        }
-
-        &:focus {
-          border-color: $primary-color;
-          background-color: $card-bg;
-          box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
-        }
-      }
-
-      textarea {
-        resize: vertical;
-      }
+    &:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: $white-color;
     }
 
-    .full-width {
-      grid-column: 1 / -1;
+    &.active {
+      background: $primary-color;
+      color: $white-color;
     }
   }
 
-  .form-actions {
+  .sidebar-icon {
+    width: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .sidebar-count {
+    min-width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: $white-color;
+    font-size: 11px;
+  }
+
+  .sidebar-footer {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-top: 25px;
+    padding: 20px 8px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
 
-    button {
-      padding: 12px 24px;
-      border: none;
-      border-radius: 7px;
-      font-family: $primary-font;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.3s ease;
-    }
-
-    .submit-btn {
-      background-color: $primary-color;
+    strong {
+      display: block;
       color: $white-color;
-
-      &:hover {
-        background-color: $accent-color;
-        transform: translateY(-2px);
-      }
+      font-size: 12px;
     }
 
-    .cancel-btn {
-      background-color: #eeeeee;
-      color: $secondary-color;
-
-      &:hover {
-        background-color: #dddddd;
-      }
+    span:not(.admin-avatar) {
+      display: block;
+      margin-top: 3px;
+      color: #999;
+      font-size: 11px;
     }
   }
-}
 
-// ========================================
-// SEARCH AREA
-// ========================================
-
-.search-filter {
-  margin-bottom: 25px;
-
-  input {
-    width: 100%;
-    max-width: 400px;
-    padding: 13px 16px;
-    border: 1px solid $border-color;
-    border-radius: $border-radius;
-    background-color: $card-bg;
-    color: $text-color;
-    font-family: $primary-font;
-    font-size: 14px;
-    transition: 0.3s ease;
-
-    &:focus {
-      outline: none;
-      border-color: $primary-color;
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
-    }
-
-    &::placeholder {
-      color: $light-text;
-    }
-  }
-}
-
-// ========================================
-// MEMBER TABLE
-// ========================================
-
-.member-list-section {
-  margin-bottom: 50px;
-}
-
-.member-table-wrapper {
-  width: 100%;
-  overflow-x: auto;
-  border: 1px solid $border-color;
-  border-radius: 12px;
-  background-color: $card-bg;
-}
-
-.member-table {
-  width: 100%;
-  min-width: 750px;
-  border-collapse: collapse;
-
-  th,
-  td {
-    padding: 16px;
-    text-align: left;
-    border-bottom: 1px solid $border-color;
-    font-size: 13px;
-  }
-
-  th {
-    background-color: #f8f8f8;
-    color: $heading-color;
+  .admin-avatar {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #333;
+    color: $white-color;
     font-weight: 700;
   }
+}
 
-  td {
-    color: $text-color;
+// ========================================
+// MAIN CONTENT
+// ========================================
+
+.admin-dashboard {
+  .dashboard-main {
+    flex: 1;
+    width: calc(100% - 260px);
+    min-width: 0;
+    min-height: 100vh;
+    background: $body-bg;
   }
 
-  tbody tr:last-child td {
-    border-bottom: none;
+  .dashboard-header {
+
+    width: 100%;
+    min-height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 18px 35px;
+
+    border-bottom: 1px solid $border-color;
+    background: $card-bg;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.035);
   }
 
-  tbody tr:hover {
-    background-color: #fafafa;
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    h1 {
+      margin-top: 3px;
+      color: $heading-color;
+      font-size: 23px;
+      font-weight: 700;
+    }
+  }
+
+  .header-small-text {
+    color: $light-text;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: $heading-color;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .admin-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #16a34a;
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    background: $white-color;
+    color: $heading-color;
+    font-size: 20px;
+  }
+
+  .dashboard-content {
+    width: 100%;
+    padding: 32px 35px 45px;
   }
 }
 
 // ========================================
-// MEMBER ACTION BUTTONS
+// SECTION INTRO
 // ========================================
 
-.member-actions,
-.plan-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
+.admin-dashboard {
+  .dashboard-section {
+    width: 100%;
+  }
 
-  button {
-    padding: 8px 12px;
-    border: none;
-    border-radius: 5px;
-    color: $white-color;
-    font-family: $primary-font;
+  .section-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+
+    h2 {
+      color: $heading-color;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    p {
+      margin-top: 6px;
+      color: $light-text;
+      font-size: 13px;
+    }
+  }
+
+  .dashboard-message {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+    padding: 13px 17px;
+    border: 1px solid rgba(22, 163, 74, 0.2);
+    border-left: 4px solid #16a34a;
+    border-radius: 8px;
+    background: #f0fdf4;
+    color: #166534;
+    font-size: 13px;
+
+    button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-size: 21px;
+    }
+  }
+}
+
+// ========================================
+// BUTTONS
+// ========================================
+
+.admin-dashboard {
+  .primary-btn,
+  .secondary-btn {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 19px;
+    border: 1px solid transparent;
+    border-radius: 7px;
     font-size: 12px;
     font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s ease;
+    transition: 0.25s ease;
+  }
+
+  .primary-btn {
+    background: $button-bg;
+    color: $button-text;
 
     &:hover {
-      transform: translateY(-2px);
+      background: $button-hover;
     }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  .secondary-btn {
+    border-color: $border-color;
+    background: $white-color;
+    color: $text-color;
+
+    &:hover {
+      border-color: $primary-color;
+      color: $primary-color;
+    }
+  }
+
+  .action-btn {
+    min-height: 30px;
+    padding: 6px 11px;
+    border: 0;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.2s ease;
   }
 
   .edit-btn {
-    background-color: #2563eb;
+    background: #fff1f2;
+    color: #be123c;
 
     &:hover {
-      background-color: #1d4ed8;
-    }
-  }
-
-  .delete-btn {
-    background-color: $primary-color;
-
-    &:hover {
-      background-color: $accent-color;
+      background: #ffe4e6;
     }
   }
 
   .archive-btn {
-    background-color: #555555;
+    background: #fff7ed;
+    color: #c2410c;
 
     &:hover {
-      background-color: #333333;
+      background: #ffedd5;
+    }
+  }
+
+  .restore-btn {
+    background: #f0fdf4;
+    color: #15803d;
+
+    &:hover {
+      background: #dcfce7;
+    }
+  }
+
+  .delete-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+
+    &:hover {
+      background: #fecaca;
     }
   }
 }
 
 // ========================================
-// PAGINATION
+// OVERVIEW CARDS
 // ========================================
 
-.pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 30px;
-  padding: 20px 0;
+.admin-dashboard {
+  .overview-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+  }
 
-  button {
-    min-width: 40px;
-    padding: 10px 15px;
+  .overview-card {
+    min-width: 0;
+    padding: 23px;
     border: 1px solid $border-color;
-    border-radius: 6px;
-    background-color: $card-bg;
-    color: $text-color;
-    font-family: $primary-font;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: 0.3s ease;
+    border-radius: 12px;
+    background: $card-bg;
+    transition: 0.25s ease;
 
-    &:hover:not(:disabled),
-    &.active {
-      background-color: $primary-color;
-      color: $white-color;
-      border-color: $primary-color;
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
     }
 
-    &:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    > span {
+      display: block;
+      margin-top: 16px;
+      color: $light-text;
+      font-size: 12px;
+    }
+
+    h3 {
+      margin-top: 5px;
+      color: $heading-color;
+      font-size: 29px;
+      font-weight: 700;
+    }
+
+    small {
+      display: block;
+      margin-top: 5px;
+      color: $light-text;
+      font-size: 11px;
+    }
+  }
+
+  .overview-card-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #fff1f2;
+    color: $primary-color;
+    font-size: 20px;
+  }
+
+  .overview-bottom {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 20px;
+  }
+
+  .overview-panel {
+    padding: 25px;
+    border: 1px solid $border-color;
+    border-radius: 12px;
+    background: $card-bg;
+
+    h3 {
+      color: $heading-color;
+      font-size: 16px;
+    }
+
+    > p {
+      margin-top: 5px;
+      color: $light-text;
+      font-size: 12px;
+    }
+  }
+
+  .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+
+    button {
+      min-height: 43px;
+      padding: 10px;
+      border: 1px solid $border-color;
+      border-radius: 7px;
+      background: $white-color;
+      color: $text-color;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      transition: 0.2s ease;
+
+      &:hover {
+        border-color: $primary-color;
+        color: $primary-color;
+      }
+    }
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid $border-color;
+    font-size: 12px;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    span {
+      color: $light-text;
+    }
+
+    strong {
+      color: #16a34a;
+      font-size: 11px;
+    }
+
+    .status-error {
+      color: $primary-color;
+    }
+  }
+}
+
+// ========================================
+// PANELS AND FORMS
+// ========================================
+
+.admin-dashboard {
+  .dashboard-panel {
+    margin-bottom: 22px;
+    padding: 25px;
+    border: 1px solid $border-color;
+    border-radius: 12px;
+    background: $card-bg;
+  }
+
+  .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+
+    h3 {
+      color: $heading-color;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    p {
+      margin-top: 5px;
+      color: $light-text;
+      font-size: 12px;
+    }
+  }
+
+  .dashboard-form {
+    width: 100%;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+  }
+
+  .dashboard-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+      color: $heading-color;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      min-height: 43px;
+      padding: 11px 13px;
+      border: 1px solid $border-color;
+      border-radius: 7px;
+      outline: none;
+      background: $white-color;
+      color: $text-color;
+      font-size: 12px;
+      transition: 0.2s ease;
+
+      &:focus {
+        border-color: $primary-color;
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+      }
+
+      &::placeholder {
+        color: #aaa;
+      }
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+  }
+
+  .field-full {
+    grid-column: 1 / -1;
+  }
+
+  .form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+}
+
+// ========================================
+// TABLE
+// ========================================
+
+.admin-dashboard {
+  .panel-heading-responsive {
+    flex-wrap: wrap;
+  }
+
+  .table-search {
+    width: min(100%, 280px);
+    min-height: 40px;
+    padding: 10px 13px;
+    border: 1px solid $border-color;
+    border-radius: 7px;
+    outline: none;
+    background: $white-color;
+    font-size: 12px;
+
+    &:focus {
+      border-color: $primary-color;
+    }
+  }
+
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .dashboard-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: left;
+
+    th,
+    td {
+      padding: 15px 13px;
+      border-bottom: 1px solid $border-color;
+      vertical-align: middle;
+      font-size: 12px;
+    }
+
+    th {
+      background: #fafafa;
+      color: $light-text;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    td {
+      color: $text-color;
+    }
+
+    tbody tr {
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: #fffafa;
+      }
+
+      &:last-child td {
+        border-bottom: 0;
+      }
+    }
+  }
+
+  .table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .table-message {
+    padding: 25px 10px;
+    color: $light-text;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .table-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+
+    > span {
+      color: $light-text;
+      font-size: 12px;
+    }
+
+    > div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    button {
+      min-width: 33px;
+      height: 33px;
+      padding: 0 9px;
+      border: 1px solid $border-color;
+      border-radius: 6px;
+      background: $white-color;
+      color: $text-color;
+      font-size: 11px;
+      transition: 0.2s ease;
+
+      &:hover:not(:disabled) {
+        border-color: $primary-color;
+        color: $primary-color;
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.4;
+      }
+
+      &.current-page {
+        border-color: $primary-color;
+        background: $primary-color;
+        color: $white-color;
+      }
     }
   }
 }
@@ -415,109 +813,337 @@
 // MEMBERSHIP PLANS
 // ========================================
 
-.plans-section {
-  margin-top: 50px;
-}
-
-.plans-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 22px;
-}
-
-.plan-card {
-  position: relative;
-  padding: 25px;
-  border: 1px solid $border-color;
-  border-top: 5px solid $primary-color;
-  border-radius: 12px;
-  background-color: $card-bg;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-  transition: 0.3s ease;
-
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+.admin-dashboard {
+  .plans-list-heading {
+    margin: 30px 0 20px;
   }
 
-  &.gold {
-    border-top-color: #d4a017;
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
   }
 
-  &.silver {
-    border-top-color: #9ca3af;
-  }
+  .dashboard-plan-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 23px;
+    border: 1px solid $border-color;
+    border-top: 4px solid $primary-color;
+    border-radius: 12px;
+    background: $card-bg;
+    transition: 0.25s ease;
 
-  &.green {
-    border-top-color: #15803d;
-  }
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
 
-  &.black {
-    border-top-color: #111111;
-  }
+    &.gold {
+      border-top-color: #d4a017;
+    }
 
-  .plan-category {
-    display: inline-block;
-    margin-bottom: 12px;
-    color: $primary-color;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-  }
+    &.silver {
+      border-top-color: #94a3b8;
+    }
 
-  h3 {
-    margin-bottom: 15px;
-    color: $heading-color;
-    font-size: 20px;
-    font-weight: 700;
-  }
+    &.green {
+      border-top-color: #16a34a;
+    }
 
-  .plan-price {
-    margin-bottom: 15px;
-    color: $heading-color;
-    font-size: 26px;
-    font-weight: 700;
+    h3 {
+      margin-top: 15px;
+      color: $heading-color;
+      font-size: 19px;
+    }
 
-    span {
-      margin-left: 5px;
+    > p {
+      min-height: 45px;
+      margin-top: 8px;
       color: $light-text;
       font-size: 12px;
+    }
+  }
+
+  .plan-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    > span:first-child {
+      color: $primary-color;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+  }
+
+  .plan-card-symbol {
+    font-size: 23px;
+  }
+
+  .plan-card-price {
+    margin-top: 20px;
+    color: $heading-color;
+    font-size: 25px;
+    font-weight: 700;
+
+    small {
+      margin-left: 6px;
+      color: $light-text;
+      font-size: 11px;
       font-weight: 400;
     }
   }
 
-  .plan-description {
-    margin-bottom: 18px;
-    color: $text-color;
-    font-size: 13px;
-    line-height: 1.7;
-  }
+  .plan-benefits-list {
+    flex: 1;
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid $border-color;
 
-  ul {
-    padding-left: 20px;
-    margin-bottom: 20px;
+    strong {
+      color: $heading-color;
+      font-size: 12px;
+    }
+
+    ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
 
     li {
-      margin-bottom: 9px;
-      color: $text-color;
-      font-size: 13px;
-      line-height: 1.5;
+      margin-bottom: 8px;
+      color: $light-text;
+      font-size: 11px;
+    }
+  }
+
+  .plan-card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+  }
+}
+
+// ========================================
+// PAGE CONTENT EDITOR
+// ========================================
+
+.admin-dashboard {
+  .content-image-preview {
+    width: 100%;
+    max-width: 450px;
+    max-height: 230px;
+    margin-top: 22px;
+    border: 1px solid $border-color;
+    border-radius: 9px;
+    object-fit: cover;
+  }
+
+  .content-save-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+}
+
+// ========================================
+// MOBILE SIDEBAR OVERLAY
+// ========================================
+
+.admin-dashboard {
+  .sidebar-overlay {
+    display: none;
+  }
+}
+
+// ========================================
+// RESPONSIVE: TABLET
+// ========================================
+
+@media (max-width: 1100px) {
+  .admin-dashboard {
+    .overview-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .plans-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 }
 
 // ========================================
-// LOADING / ERROR / EMPTY
+// RESPONSIVE: MOBILE
 // ========================================
 
-.admin-dashboard-members {
-  > p {
-    padding: 20px 0;
-    color: $text-color;
-    font-size: 15px;
-  }
+@media (max-width: 768px) {
+  .admin-dashboard {
+    .dashboard-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      padding-top: 100px;
 
-  .error-message {
-    color: $primary-color;
+      width: 260px;
+      min-width: 260px;
+      height: 100vh;
+      min-height: 100vh;
+
+      transform: translateX(-100%);
+
+      &.sidebar-open {
+        transform: translateX(0);
+      }
+    }
+
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: block;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .dashboard-main {
+      width: 100%;
+      min-width: 0;
+      margin-left: 0;
+    }
+
+    .dashboard-header {
+      min-height: 75px;
+      padding: 13px 18px;
+    }
+
+    .header-left {
+      gap: 10px;
+
+      h1 {
+        font-size: 18px;
+      }
+    }
+
+    .header-small-text {
+      font-size: 8px;
+    }
+
+    .mobile-menu-btn {
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .dashboard-content {
+      padding: 25px 18px 35px;
+    }
+
+    .section-intro {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .overview-bottom {
+      grid-template-columns: 1fr;
+    }
+
+    .overview-cards {
+      gap: 12px;
+    }
+
+    .overview-card {
+      padding: 17px;
+
+      h3 {
+        font-size: 24px;
+      }
+    }
+
+    .dashboard-panel {
+      padding: 18px;
+    }
+
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .field-full {
+      grid-column: auto;
+    }
+
+    .plans-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .table-pagination {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+}
+
+// ========================================
+// RESPONSIVE: SMALL MOBILE
+// ========================================
+
+@media (max-width: 480px) {
+  .admin-dashboard {
+    .dashboard-content {
+      padding: 20px 13px 30px;
+    }
+
+    .dashboard-header {
+      padding: 12px;
+    }
+
+    .header-right {
+      font-size: 11px;
+    }
+
+    .header-left h1 {
+      font-size: 16px;
+    }
+
+    .overview-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .quick-actions {
+      grid-template-columns: 1fr;
+    }
+
+    .overview-card {
+      padding: 18px;
+    }
+
+    .dashboard-panel {
+      padding: 15px;
+    }
+
+    .panel-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .table-search {
+      width: 100%;
+    }
+
+    .form-buttons {
+      flex-direction: column;
+
+      button {
+        width: 100%;
+      }
+    }
+
+    .content-save-row {
+      button {
+        width: 100%;
+      }
+    }
   }
 }

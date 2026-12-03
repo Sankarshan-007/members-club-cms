@@ -1,0 +1,486 @@
+{
+  "posts": [
+    {
+      "id": "1",
+      "title": "a title",
+      "views": 100
+    },
+    {
+      "id": "2",
+      "title": "another title",
+      "views": 200
+    },
+    {
+      "name": "Iron Man",
+      "Email": "iron@test.com",
+      "password": "12345",
+      "id": "pCVfGpCgteo"
+    },
+    {
+      "name": "Sankarshan Mukherjee",
+      "email": "sankarshanmukherjee3@gmail.com",
+      "password": "1234",
+      "id": "OEMz6vV3X-g"
+    },
+    {
+      "name": "Buban Mukherjee",
+      "email": "shaan@gmail.com",
+      "password": "",
+      "id": "n_zwWvH4qgk"
+    }
+  ],
+  "members": [
+    {
+      "name": "Buban66 Mukherjee",
+      "email": "shaan@gmail.com",
+      "password": "12345678",
+      "id": "n_zwWvH4qgk",
+      "archived": true
+    },
+    {
+      "name": "Ronit Mukherjee",
+      "email": "rjee3@gmail.com",
+      "password": "1234456",
+      "id": "3bbLjEmU3X4"
+    },
+    {
+      "name": "Sankarshan@19",
+      "email": "sankarshanmukherjee3@gmail.com",
+      "password": "ererer",
+      "id": "mwg9kZnDryg"
+    },
+    {
+      "name": "Ron Sen",
+      "email": "ron@mail.com",
+      "password": "123456",
+      "id": "db8WRVDwqpM"
+    },
+    {
+      "name": "tuhin Dey",
+      "email": "tuhin@mail.com",
+      "password": "123456",
+      "id": "kLN2S-UApzc",
+      "archived": false
+    },
+    {
+      "name": "Member420",
+      "email": "m420@mail.com",
+      "password": "1234567890",
+      "id": "oH9-AsKJq94"
+    },
+    {
+      "name": "Tuhin66",
+      "email": "admin@example.com",
+      "password": "demo123",
+      "id": "7JB-9aHnhWs"
+    },
+    {
+      "name": "Tapadwip",
+      "email": "tapadwip@mail.com",
+      "password": "demo123",
+      "id": "DEUAdbdFVnI"
+    },
+    {
+      "name": "Tarapada34",
+      "email": "Tarapada@mail.com",
+      "password": "demo123",
+      "id": "FpaXPEFiJbM"
+    },
+    {
+      "name": "shaan",
+      "email": "ten9@gmail.com",
+      "password": "12345678",
+      "id": "NAiNKXY1r_0"
+    },
+    {
+      "name": "buban roy1",
+      "email": "admin1@example.com",
+      "password": "12345678",
+      "id": "vIBLU38iOog"
+    }
+  ],
+  "admins": [
+    {
+      "id": "admin1",
+      "name": "Main Admin",
+      "email": "admin@example.com",
+      "password": "demo123"
+    }
+  ],
+  "carts": [
+    {
+      "memberId": "7JB-9aHnhWs",
+      "items": [
+        {
+          "id": "2",
+          "name": "Deluxe Silver Card",
+          "category": "DELUXE",
+          "color": "silver",
+          "description": "Get additional benefits and enjoy more as a valued member.",
+          "benefits": [
+            "Dedicated Member Support",
+            "Special Member Discounts",
+            "Early Access",
+            "Additional Benefits",
+            "Card can be used only 3 times"
+          ],
+          "price": 1999,
+          "duration": "/ year",
+          "quantity": 2
+        },
+        {
+          "id": "3",
+          "name": "Standard Green Card",
+          "category": "STANDARD",
+          "color": "green",
+          "description": "Start your membership journey with essential member benefits.",
+          "benefits": [
+            "Basic Membership Access",
+            "Member Notifications",
+            "Standard Support",
+            "Regular Updates",
+            "Card can be used only 3 times"
+          ],
+          "price": 999,
+          "duration": "/ year",
+          "quantity": 3
+        }
+      ],
+      "id": "aFMVUN1t0c8"
+    },
+    {
+      "memberId": "n_zwWvH4qgk",
+      "items": [],
+      "id": "BMsPoXZj8mg"
+    },
+    {
+      "memberId": "db8WRVDwqpM",
+      "items": [
+        {
+          "id": 3,
+          "name": "Standard Green Card",
+          "category": "STANDARD",
+          "color": "green",
+          "description": "Start your membership journey with essential member benefits.",
+          "benefits": [
+            "Basic Membership Access",
+            "Member Notifications",
+            "Standard Support",
+            "Regular Updates"
+          ],
+          "price": 999,
+          "duration": "/ year",
+          "quantity": 9
+        }
+      ],
+      "id": "NHwfjkKq8i4"
+    },
+    {
+      "memberId": "NAiNKXY1r_0",
+      "items": [],
+      "id": "aXtWuK9MQJc"
+    },
+    {
+      "memberId": "vIBLU38iOog",
+      "items": [
+        {
+          "id": "1",
+          "name": "Premium Gold Card",
+          "category": "PREMIUM",
+          "color": "gold",
+          "description": "Enjoy exclusive privileges and a premium membership experience.",
+          "benefits": [
+            "Priority Customer Support",
+            "Exclusive Member Benefits",
+            "Special Discounts",
+            "Premium Access"
+          ],
+          "price": 2999,
+          "duration": "/ year",
+          "quantity": 2
+        },
+        {
+          "id": "2",
+          "name": "Deluxe Silver Card",
+          "category": "DELUXE",
+          "color": "silver",
+          "description": "Get additional benefits and enjoy more as a valued member.",
+          "benefits": [
+            "Dedicated Member Support",
+            "Special Member Discounts",
+            "Early Access",
+            "Additional Benefits",
+            "Card can be used only 3 times"
+          ],
+          "price": 1999,
+          "duration": "/ year",
+          "quantity": 1
+        }
+      ],
+      "id": "3IxPDu_fAdU"
+    }
+  ],
+  "comments": [
+    {
+      "id": "1",
+      "text": "a comment about post 1",
+      "postId": "1"
+    },
+    {
+      "id": "2",
+      "text": "another comment about post 1",
+      "postId": "1"
+    }
+  ],
+  "profile": {
+    "name": "typicode"
+  },
+  "plans": [
+    {
+      "id": "1",
+      "name": "Premium Gold Card",
+      "category": "PREMIUM",
+      "color": "gold",
+      "description": "Enjoy exclusive privileges and a premium membership experience.",
+      "benefits": [
+        "Priority Customer Support",
+        "Exclusive Member Benefits",
+        "Special Discounts",
+        "Premium Access",
+        "Card can be used only 3 times"
+      ],
+      "price": 2999,
+      "duration": "/ year"
+    },
+    {
+      "id": "2",
+      "name": "Deluxe Silver Card",
+      "category": "DELUXE",
+      "color": "silver",
+      "description": "Get additional benefits and enjoy more as a valued member.",
+      "benefits": [
+        "Dedicated Member Support",
+        "Special Member Discounts",
+        "Early Access",
+        "Additional Benefits",
+        "Card can be used only 3 times"
+      ],
+      "price": 1999,
+      "duration": "/ year"
+    },
+    {
+      "id": "3",
+      "name": "Standard Green Card",
+      "category": "STANDARD",
+      "color": "green",
+      "description": "Start your membership journey with essential member benefits.",
+      "benefits": [
+        "Basic Membership Access",
+        "Member Notifications",
+        "Standard Support",
+        "Regular Updates",
+        "Card can be used only 3 times"
+      ],
+      "price": 999,
+      "duration": "/ year"
+    },
+    {
+      "name": "Regular Clubing",
+      "category": "STANDARD",
+      "color": "green",
+      "price": 499,
+      "duration": "/ year",
+      "description": "Start your membership journey with essential member benefits.",
+      "benefits": [
+        "Basic Membership Access",
+        "Great Dining",
+        "Card can be used only 3 times"
+      ],
+      "id": "RTr_XlFRjxI"
+    }
+  ],
+  "orders": [
+    {
+      "memberId": "7JB-9aHnhWs",
+      "memberName": "Tuhin66",
+      "memberEmail": "admin@example.com",
+      "items": [
+        {
+          "id": 2,
+          "name": "Deluxe Silver Card",
+          "category": "DELUXE",
+          "color": "silver",
+          "price": 1999,
+          "quantity": 2
+        },
+        {
+          "id": "RTr_XlFRjxI",
+          "name": "Regular Clubing",
+          "category": "STANDARD",
+          "color": "green",
+          "price": 499,
+          "quantity": 1
+        },
+        {
+          "id": "1",
+          "name": "Premium Gold Card",
+          "category": "PREMIUM",
+          "color": "gold",
+          "price": 2999,
+          "quantity": 2
+        }
+      ],
+      "totalItems": 5,
+      "totalPrice": 10495,
+      "status": "Confirmed",
+      "createdAt": "2026-11-29T08:09:55.999Z",
+      "id": "QIxgQMN0vzQ"
+    },
+    {
+      "memberId": "7JB-9aHnhWs",
+      "memberName": "Tuhin66",
+      "memberEmail": "admin@example.com",
+      "items": [
+        {
+          "id": "1",
+          "name": "Premium Gold Card",
+          "category": "PREMIUM",
+          "color": "gold",
+          "price": 2999,
+          "quantity": 1
+        }
+      ],
+      "totalItems": 1,
+      "totalPrice": 2999,
+      "status": "Confirmed",
+      "createdAt": "2026-11-29T08:10:24.664Z",
+      "id": "ZRZIqeSGKFM"
+    },
+    {
+      "memberId": "7JB-9aHnhWs",
+      "memberName": "Tuhin66",
+      "memberEmail": "admin@example.com",
+      "items": [
+        {
+          "id": "1",
+          "name": "Premium Gold Card",
+          "category": "PREMIUM",
+          "color": "gold",
+          "price": 2999,
+          "quantity": 1
+        }
+      ],
+      "totalItems": 1,
+      "totalPrice": 2999,
+      "status": "Confirmed",
+      "createdAt": "2026-12-01T19:50:58.808Z",
+      "id": "aBE60-48RMw"
+    },
+    {
+      "memberId": "7JB-9aHnhWs",
+      "memberName": "Tuhin66",
+      "memberEmail": "admin@example.com",
+      "items": [
+        {
+          "id": "2",
+          "name": "Deluxe Silver Card",
+          "category": "DELUXE",
+          "color": "silver",
+          "price": 1999,
+          "quantity": 1
+        }
+      ],
+      "totalItems": 1,
+      "totalPrice": 1999,
+      "status": "Confirmed",
+      "createdAt": "2026-12-03T20:02:26.631Z",
+      "id": "qyMDQoGW6mU"
+    },
+    {
+      "memberId": "n_zwWvH4qgk",
+      "memberName": "Buban66 Mukherjee",
+      "memberEmail": "shaan@gmail.com",
+      "items": [
+        {
+          "id": 1,
+          "name": "Premium Gold Card",
+          "category": "PREMIUM",
+          "color": "gold",
+          "price": 2999,
+          "quantity": 4
+        },
+        {
+          "id": 2,
+          "name": "Deluxe Silver Card",
+          "category": "DELUXE",
+          "color": "silver",
+          "price": 1999,
+          "quantity": 1
+        }
+      ],
+      "totalItems": 5,
+      "totalPrice": 13995,
+      "status": "Confirmed",
+      "createdAt": "2026-12-03T21:26:12.139Z",
+      "id": "TfezfPi4tEw"
+    },
+    {
+      "memberId": "NAiNKXY1r_0",
+      "memberName": "shaan",
+      "memberEmail": "ten9@gmail.com",
+      "items": [
+        {
+          "id": "2",
+          "name": "Deluxe Silver Card",
+          "category": "DELUXE",
+          "color": "silver",
+          "price": 1999,
+          "quantity": 1
+        },
+        {
+          "id": "3",
+          "name": "Standard Green Card",
+          "category": "STANDARD",
+          "color": "green",
+          "price": 999,
+          "quantity": 1
+        }
+      ],
+      "totalItems": 2,
+      "totalPrice": 2998,
+      "status": "Confirmed",
+      "createdAt": "2026-12-03T21:49:45.209Z",
+      "id": "ezKIMfjRfto"
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "heroTag": "WELCOME TO MEMBERCLUB",
+      "heroTitle": "Experience The Night.",
+      "heroHighlight": " Live The Moment.",
+      "heroDescription": "Discover amazing nightlife, exclusive club events, premium memberships and unforgettable experiences. Your next great night starts with MemberClub.",
+      "heroImage": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=2000&q=85",
+      "introImage": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=85",
+      "introTag": "MORE THAN JUST A CLUB",
+      "introTitle": "Be Part Of Something",
+      "introHighlight": " Extraordinary.",
+      "introDescription": "MemberClub brings people together through music, exciting events and exclusive membership experiences. Whether you love energetic DJ nights or connecting with new people, there's always something waiting for you here.",
+      "introSecondDescription": "Discover our story and find out what makes MemberClub a special place to belong.",
+      "ctaTag": "YOUR NIGHT STARTS HERE",
+      "ctaTitle": "Don't Just Hear About It.",
+      "ctaHighlight": " Be A Part Of It.",
+      "ctaDescription": "Join MemberClub today and unlock access to exclusive membership plans, special benefits and exciting experiences. Already a member? Sign in and continue your journey.",
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "slug": "about",
+      "title": "About MemberClub",
+      "subtitle": "More than just a club",
+      "description": "MemberClub brings people together through music, exciting events and exclusive membership experiences.",
+      "image": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

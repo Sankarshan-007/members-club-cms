@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -27,21 +28,48 @@ const Cart = () => {
   const navigate = useNavigate();
 
   const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const [cartSaving, setCartSaving] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
+  const [cartError, setCartError] = useState("");
 
   // Get cart data from Redux
   const cartItems = useSelector((state) => state.cart.cartItems);
   const cartId = useSelector((state) => state.cart.cartId);
+  const reduxMemberId = useSelector((state) => state.cart.memberId);
+
+  // Get logged-in member
+  const getLoggedInMember = () => {
+    try {
+      return JSON.parse(
+        sessionStorage.getItem("loggedInUser") || "null"
+      );
+    } catch {
+      return null;
+    }
+  };
+
+  const user = getLoggedInMember();
+  const memberId = user?.id ?? reduxMemberId;
+
+  // Navigate to membership plans on Home page
+  const exploreMembershipPlans = () => {
+    navigate("/", {
+      state: { scrollTo: "membership-plans" },
+    });
+  };
 
   // Calculate total quantity
   const totalItems = cartItems.reduce(
-    (total, item) => total + item.quantity,
+    (total, item) =>
+      total + (Number(item.quantity) || 0),
     0
   );
 
   // Calculate total price
   const totalPrice = cartItems.reduce(
-    (total, item) => total + Number(item.price) * item.quantity,
+    (total, item) =>
+      total +
+      Number(item.price) * (Number(item.quantity) || 0),
     0
   );
 
@@ -50,23 +78,120 @@ const Cart = () => {
     return `₹${Number(price).toLocaleString("en-IN")}`;
   };
 
-  // Checkout function
+  // ======================================
+  // SAVE UPDATED CART TO API
+  // ======================================
+
+  const persistCart = async (updatedItems) => {
+    if (!memberId) {
+      navigate("/login", {
+        state: { from: "/cart" },
+      });
+      return false;
+    }
+
+    setCartSaving(true);
+    setCartError("");
+
+    try {
+      await dispatch(
+        saveMemberCart({
+          cartId,
+          memberId,
+          items: updatedItems,
+        })
+      ).unwrap();
+
+      return true;
+    } catch (error) {
+      console.error("Cart save error:", error);
+
+      setCartError(
+        typeof error === "string"
+          ? error
+          : "Unable to update your cart. Please try again."
+      );
+
+      return false;
+    } finally {
+      setCartSaving(false);
+    }
+  };
+
+  // ======================================
+  // INCREASE QUANTITY
+  // ======================================
+
+  const handleIncrease = async (itemId) => {
+    if (cartSaving) return;
+
+    const updatedItems = cartItems.map((item) =>
+      String(item.id) === String(itemId)
+        ? {
+            ...item,
+            quantity: (Number(item.quantity) || 0) + 1,
+          }
+        : item
+    );
+
+    dispatch(increaseQuantity(itemId));
+    await persistCart(updatedItems);
+  };
+
+  // ======================================
+  // DECREASE QUANTITY
+  // ======================================
+
+  const handleDecrease = async (itemId) => {
+    if (cartSaving) return;
+
+    const updatedItems = cartItems.map((item) =>
+      String(item.id) === String(itemId) && item.quantity > 1
+        ? { ...item, quantity: item.quantity - 1 }
+        : item
+    );
+
+    dispatch(decreaseQuantity(itemId));
+    await persistCart(updatedItems);
+  };
+
+  // ======================================
+  // REMOVE PRODUCT
+  // ======================================
+
+  const handleRemove = async (itemId) => {
+    if (cartSaving) return;
+
+    const updatedItems = cartItems.filter(
+      (item) => String(item.id) !== String(itemId)
+    );
+
+    dispatch(removeFromCart(itemId));
+    await persistCart(updatedItems);
+  };
+
+  // ======================================
+  // CLEAR CART
+  // ======================================
+
+  const handleClearCart = async () => {
+    if (cartSaving || cartItems.length === 0) return;
+
+    dispatch(clearCart());
+    await persistCart([]);
+  };
+
+  // ======================================
+  // CHECKOUT
+  // ======================================
+
   const handleCheckout = async () => {
     setCheckoutError("");
 
-    // Get logged-in member
-    let user = null;
-
-    try {
-      user = JSON.parse(
-        sessionStorage.getItem("loggedInUser") || "null"
-      );
-    } catch {
-      user = null;
-    }
+    const currentUser = getLoggedInMember();
 
     // Check login
-    if (!user) {
+    if (!currentUser) {
       navigate("/login", {
         state: { from: "/cart" },
       });
@@ -78,14 +203,22 @@ const Cart = () => {
       return;
     }
 
+    if (cartSaving) {
+      setCheckoutError(
+        "Please wait while your cart is being updated."
+      );
+      return;
+    }
+
     setCheckoutLoading(true);
 
     try {
       // Create order data
       const orderData = {
-        memberId: user.id,
-        memberName: user.name,
-        memberEmail: user.email,
+        memberId: currentUser.id,
+        memberName: currentUser.name,
+        memberEmail: currentUser.email,
+
         items: cartItems.map((item) => ({
           id: item.id,
           name: item.name,
@@ -94,6 +227,7 @@ const Cart = () => {
           price: Number(item.price),
           quantity: item.quantity,
         })),
+
         totalItems,
         totalPrice,
         status: "Confirmed",
@@ -109,20 +243,13 @@ const Cart = () => {
       const savedOrder = orderResponse.data;
 
       // Clear the member's saved cart in JSON Server
-      try {
-        await dispatch(
-          saveMemberCart({
-            cartId,
-            memberId: user.id,
-            items: [],
-          })
-        ).unwrap();
-      } catch (cartError) {
-        console.error("Cart update error:", cartError);
-
-        // The order is already saved, so clear the local cart too.
-        dispatch(clearCart());
-      }
+      await dispatch(
+        saveMemberCart({
+          cartId,
+          memberId: currentUser.id,
+          items: [],
+        })
+      ).unwrap();
 
       // Redirect to Thank You page
       navigate(`/thank-you/${savedOrder.id}`, {
@@ -133,6 +260,7 @@ const Cart = () => {
 
       setCheckoutError(
         error.response?.data?.message ||
+          error.message ||
           "Unable to complete checkout. Please try again."
       );
     } finally {
@@ -140,7 +268,10 @@ const Cart = () => {
     }
   };
 
-  // Empty cart
+  // ======================================
+  // EMPTY CART
+  // ======================================
+
   if (cartItems.length === 0) {
     return (
       <main className="cart-page">
@@ -158,19 +289,32 @@ const Cart = () => {
               perfect one for you.
             </p>
 
-            <Link to="/" className="continue-shopping">
+            {cartError && (
+              <p className="checkout-error">{cartError}</p>
+            )}
+
+            <button
+              type="button"
+              className="continue-shopping"
+              onClick={exploreMembershipPlans}
+            >
               <ArrowLeft size={18} />
               Explore Membership Plans
-            </Link>
+            </button>
           </div>
         </div>
       </main>
     );
   }
 
+  // ======================================
+  // CART PAGE
+  // ======================================
+
   return (
     <main className="cart-page">
       <div className="container">
+
         {/* PAGE HEADING */}
         <div className="cart-heading">
           <div>
@@ -191,6 +335,7 @@ const Cart = () => {
         </div>
 
         <div className="cart-layout">
+
           {/* CART ITEMS */}
           <div className="cart-products">
             <div className="cart-products-heading">
@@ -199,15 +344,22 @@ const Cart = () => {
               <button
                 type="button"
                 className="clear-cart-btn"
-                onClick={() => dispatch(clearCart())}
+                onClick={handleClearCart}
+                disabled={cartSaving}
               >
                 <Trash2 size={16} />
                 Clear Cart
               </button>
             </div>
 
+            {/* CART ERROR */}
+            {cartError && (
+              <p className="checkout-error">{cartError}</p>
+            )}
+
             {cartItems.map((item) => (
               <div className="cart-product" key={item.id}>
+
                 {/* MEMBERSHIP ICON */}
                 <div
                   className={`product-icon ${item.color || "default"}`}
@@ -235,10 +387,8 @@ const Cart = () => {
                   <div className="quantity-control">
                     <button
                       type="button"
-                      onClick={() =>
-                        dispatch(decreaseQuantity(item.id))
-                      }
-                      disabled={item.quantity <= 1}
+                      onClick={() => handleDecrease(item.id)}
+                      disabled={item.quantity <= 1 || cartSaving}
                       aria-label="Decrease quantity"
                     >
                       <Minus size={15} />
@@ -248,9 +398,8 @@ const Cart = () => {
 
                     <button
                       type="button"
-                      onClick={() =>
-                        dispatch(increaseQuantity(item.id))
-                      }
+                      onClick={() => handleIncrease(item.id)}
+                      disabled={cartSaving}
                       aria-label="Increase quantity"
                     >
                       <Plus size={15} />
@@ -271,9 +420,8 @@ const Cart = () => {
                   <button
                     type="button"
                     className="remove-product"
-                    onClick={() =>
-                      dispatch(removeFromCart(item.id))
-                    }
+                    onClick={() => handleRemove(item.id)}
+                    disabled={cartSaving}
                   >
                     <Trash2 size={16} />
                     Remove
@@ -283,10 +431,14 @@ const Cart = () => {
             ))}
 
             {/* CONTINUE SHOPPING */}
-            <Link to="/" className="back-shopping">
+            <button
+              type="button"
+              className="back-shopping"
+              onClick={exploreMembershipPlans}
+            >
               <ArrowLeft size={17} />
               Continue Shopping
-            </Link>
+            </button>
           </div>
 
           {/* ORDER SUMMARY */}
@@ -323,20 +475,20 @@ const Cart = () => {
             </div>
 
             {checkoutError && (
-              <p className="checkout-error">
-                {checkoutError}
-              </p>
+              <p className="checkout-error">{checkoutError}</p>
             )}
 
             <button
               type="button"
               className="checkout-btn"
               onClick={handleCheckout}
-              disabled={checkoutLoading}
+              disabled={checkoutLoading || cartSaving}
             >
               {checkoutLoading
                 ? "Processing..."
-                : "Proceed to Checkout"}
+                : cartSaving
+                  ? "Updating Cart..."
+                  : "Proceed to Checkout"}
             </button>
 
             <div className="secure-checkout">

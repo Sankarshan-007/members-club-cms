@@ -1,919 +1,1380 @@
 
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
-import { Link } from "react-router-dom";
-
 import {
-  useReactTable,
+  flexRender,
   getCoreRowModel,
+  getFilteredRowModel,
   getPaginationRowModel,
+  useReactTable,
 } from "@tanstack/react-table";
 
 import "../assets/css/dashboard.css";
 
-const API = "http://localhost:3000/members";
+const MEMBER_API = "http://localhost:3000/members";
 const PLAN_API = "http://localhost:3000/plans";
+const PAGE_API = "http://localhost:3000/pages";
+
+const defaultHomeContent = {
+  slug: "home",
+  heroTag: "WELCOME TO MEMBERCLUB",
+  heroTitle: "Experience The Night.",
+  heroHighlight: " Live The Moment.",
+  heroDescription:
+    "Discover amazing nightlife, exclusive club events, premium memberships and unforgettable experiences. Your next great night starts with MemberClub.",
+  heroImage:
+    "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=2000&q=85",
+  introImage:
+    "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=85",
+  introTag: "MORE THAN JUST A CLUB",
+  introTitle: "Be Part Of Something",
+  introHighlight: " Extraordinary.",
+  introDescription:
+    "MemberClub brings people together through music, exciting events and exclusive membership experiences. Whether you love energetic DJ nights or connecting with new people, there's always something waiting for you here.",
+  introSecondDescription:
+    "Discover our story and find out what makes MemberClub a special place to belong.",
+  ctaTag: "YOUR NIGHT STARTS HERE",
+  ctaTitle: "Don't Just Hear About It.",
+  ctaHighlight: " Be A Part Of It.",
+  ctaDescription:
+    "Join MemberClub today and unlock access to exclusive membership plans, special benefits and exciting experiences. Already a member? Sign in and continue your journey.",
+};
+
+const defaultAboutContent = {
+  slug: "about",
+  title: "About MemberClub",
+  subtitle: "More than just a club",
+  description:
+    "MemberClub brings people together through music, exciting events and exclusive membership experiences.",
+  image:
+    "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85",
+};
 
 const AdminDashboard = () => {
-  // =========================
-  // MEMBER STATES
-  // =========================
+  // Dashboard navigation
+  const [activeTab, setActiveTab] = useState("overview");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
+  // Members
   const [members, setMembers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [search, setSearch] = useState("");
+  const [memberLoading, setMemberLoading] = useState(true);
+  const [memberError, setMemberError] = useState("");
+  const [memberSearch, setMemberSearch] = useState("");
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [editId, setEditId] = useState(null);
+  const [memberForm, setMemberForm] = useState({
+    name: "",
+    email: "",
+    password: "",
+  });
+  const [editMemberId, setEditMemberId] = useState(null);
 
-  // =========================
-  // PLAN STATES
-  // =========================
-
+  // Plans
   const [plans, setPlans] = useState([]);
-  const [planLoading, setPlanLoading] = useState(false);
+  const [planLoading, setPlanLoading] = useState(true);
+  const [planError, setPlanError] = useState("");
 
-  const [planName, setPlanName] = useState("");
-  const [category, setCategory] = useState("");
-  const [color, setColor] = useState("gold");
-  const [price, setPrice] = useState("");
-  const [duration, setDuration] = useState("/ year");
-  const [description, setDescription] = useState("");
-  const [benefits, setBenefits] = useState("");
+  const emptyPlan = {
+    name: "",
+    category: "",
+    color: "gold",
+    price: "",
+    duration: "/ year",
+    description: "",
+    benefits: "",
+  };
 
+  const [planForm, setPlanForm] = useState(emptyPlan);
   const [editPlanId, setEditPlanId] = useState(null);
 
-  // =========================
-  // FETCH MEMBERS
-  // =========================
+  // Page content
+  const [homeContent, setHomeContent] = useState(defaultHomeContent);
+  const [aboutContent, setAboutContent] = useState(defaultAboutContent);
+  const [pageLoading, setPageLoading] = useState(true);
+  const [pageSaving, setPageSaving] = useState(false);
 
+  // General messages
+  const [message, setMessage] = useState("");
+
+  // Fetch members
   const fetchMembers = async () => {
     try {
-      setLoading(true);
-      setError("");
+      setMemberLoading(true);
+      setMemberError("");
 
-      const response = await axios.get(API);
-
-      const activeMembers = response.data.filter(
-        (member) => member.archived !== true
-      );
-
-      setMembers(activeMembers);
+      const response = await axios.get(MEMBER_API);
+      setMembers(response.data);
     } catch (error) {
       console.error(error);
-      setError("Failed to fetch members.");
+      setMemberError("Unable to load members.");
     } finally {
-      setLoading(false);
+      setMemberLoading(false);
     }
   };
 
-  // =========================
-  // FETCH PLANS
-  // =========================
-
+  // Fetch plans
   const fetchPlans = async () => {
     try {
       setPlanLoading(true);
+      setPlanError("");
 
       const response = await axios.get(PLAN_API);
       setPlans(response.data);
     } catch (error) {
       console.error(error);
-      alert("Failed to fetch membership plans.");
+      setPlanError("Unable to load membership plans.");
     } finally {
       setPlanLoading(false);
+    }
+  };
+
+  // Fetch Home and About content
+  const fetchPages = async () => {
+    try {
+      setPageLoading(true);
+
+      const response = await axios.get(PAGE_API);
+      const pages = response.data;
+
+      const homePage = pages.find((page) => page.slug === "home");
+      const aboutPage = pages.find((page) => page.slug === "about");
+
+      setHomeContent({
+        ...defaultHomeContent,
+        ...(homePage || {}),
+      });
+
+      setAboutContent({
+        ...defaultAboutContent,
+        ...(aboutPage || {}),
+      });
+    } catch (error) {
+      console.error(error);
+      setMessage("Unable to load page content. Check your db.json.");
+    } finally {
+      setPageLoading(false);
     }
   };
 
   useEffect(() => {
     fetchMembers();
     fetchPlans();
+    fetchPages();
   }, []);
 
-  // =========================
-  // MEMBER FORM RESET
-  // =========================
+  // Active and archived members
+  const activeMembers = useMemo(
+    () => members.filter((member) => member.archived !== true),
+    [members]
+  );
 
-  const resetMemberForm = () => {
-    setName("");
-    setEmail("");
-    setPassword("");
-    setEditId(null);
+  const archivedMembers = useMemo(
+    () => members.filter((member) => member.archived === true),
+    [members]
+  );
+
+  // Member form input
+  const handleMemberChange = (event) => {
+    const { name, value } = event.target;
+
+    setMemberForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
   };
 
-  // =========================
-  // ADD / UPDATE MEMBER
-  // =========================
-
-  const handleMemberSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!name.trim() || !email.trim() || !password.trim()) {
-      alert("Please fill all member fields.");
-      return;
-    }
-
-    const normalizedEmail = email.trim().toLowerCase();
-
-    const duplicateEmail = members.some(
-      (member) =>
-        member.email?.toLowerCase() === normalizedEmail &&
-        member.id !== editId
-    );
-
-    if (duplicateEmail) {
-      alert("This email already exists.");
-      return;
-    }
-
-    const memberData = {
-      name: name.trim(),
-      email: normalizedEmail,
-      password: password.trim(),
-    };
+  // Add or update member
+  const handleMemberSubmit = async (event) => {
+    event.preventDefault();
 
     try {
-      if (editId) {
-        await axios.put(`${API}/${editId}`, {
-          ...memberData,
-          id: editId,
-          archived: false,
-        });
+      const memberData = {
+        ...memberForm,
+        email: memberForm.email.trim().toLowerCase(),
+      };
 
-        alert("Member updated successfully.");
+      if (editMemberId) {
+        const existingMember = members.find(
+          (member) => String(member.id) === String(editMemberId)
+        );
+
+        const updatedData = {
+          ...existingMember,
+          ...memberData,
+        };
+
+        if (!memberData.password) {
+          updatedData.password = existingMember.password;
+        }
+
+        await axios.put(`${MEMBER_API}/${editMemberId}`, updatedData);
+        setMessage("Member updated successfully.");
       } else {
-        await axios.post(API, {
+        await axios.post(MEMBER_API, {
           ...memberData,
           archived: false,
         });
 
-        alert("Member added successfully.");
+        setMessage("Member added successfully.");
       }
 
-      resetMemberForm();
-      await fetchMembers();
-      table.setPageIndex(0);
+      setMemberForm({ name: "", email: "", password: "" });
+      setEditMemberId(null);
+      fetchMembers();
     } catch (error) {
       console.error(error);
-      alert("Unable to save member.");
+      setMessage("Unable to save member.");
     }
   };
 
-  // =========================
-  // EDIT MEMBER
-  // =========================
-
-  const editMember = (member) => {
-    setName(member.name || "");
-    setEmail(member.email || "");
-    setPassword(member.password || "");
-    setEditId(member.id);
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
+  // Edit member
+  const handleEditMember = (member) => {
+    setMemberForm({
+      name: member.name || "",
+      email: member.email || "",
+      password: "",
     });
+
+    setEditMemberId(member.id);
+    setActiveTab("members");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // =========================
-  // DELETE MEMBER
-  // =========================
+  // Delete member permanently
+  const handleDeleteMember = async (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to permanently delete this member?"
+    );
 
-  const deleteMember = async (id) => {
-    if (!window.confirm("Are you sure you want to permanently delete this member?")) {
-      return;
-    }
+    if (!confirmDelete) return;
 
     try {
-      await axios.delete(`${API}/${id}`);
-
-      setMembers((prev) =>
-        prev.filter((member) => member.id !== id)
-      );
-
-      alert("Member deleted successfully.");
+      await axios.delete(`${MEMBER_API}/${id}`);
+      setMessage("Member deleted successfully.");
+      fetchMembers();
     } catch (error) {
       console.error(error);
-      alert("Unable to delete member.");
+      setMessage("Unable to delete member.");
     }
   };
 
-  // =========================
-  // ARCHIVE MEMBER
-  // =========================
+  // Archive member
+  const handleArchiveMember = async (member) => {
+    const confirmArchive = window.confirm(
+      `Move ${member.name} to the archive?`
+    );
 
-  const archiveMember = async (id) => {
-    if (!window.confirm("Are you sure you want to archive this member?")) {
-      return;
-    }
+    if (!confirmArchive) return;
 
     try {
-      await axios.patch(`${API}/${id}`, {
+      await axios.patch(`${MEMBER_API}/${member.id}`, {
         archived: true,
       });
 
-      setMembers((prev) =>
-        prev.filter((member) => member.id !== id)
-      );
-
-      alert("Member archived successfully.");
+      setMessage("Member archived successfully.");
+      fetchMembers();
     } catch (error) {
       console.error(error);
-      alert("Unable to archive member.");
+      setMessage("Unable to archive member.");
     }
   };
 
-  // =========================
-  // SEARCH MEMBERS
-  // =========================
+  // Restore member
+  const handleRestoreMember = async (member) => {
+    try {
+      await axios.patch(`${MEMBER_API}/${member.id}`, {
+        archived: false,
+      });
 
-  const filteredMembers = useMemo(() => {
-    return members.filter((member) => {
-      const memberName = member.name?.toLowerCase() || "";
-      const memberEmail = member.email?.toLowerCase() || "";
-      const searchValue = search.toLowerCase();
+      setMessage("Member restored successfully.");
+      fetchMembers();
+    } catch (error) {
+      console.error(error);
+      setMessage("Unable to restore member.");
+    }
+  };
 
-      return (
-        memberName.includes(searchValue) ||
-        memberEmail.includes(searchValue)
-      );
-    });
-  }, [members, search]);
+  const clearMemberForm = () => {
+    setMemberForm({ name: "", email: "", password: "" });
+    setEditMemberId(null);
+  };
 
-  // =========================
-  // TANSTACK TABLE
-  // =========================
-
-  const columns = useMemo(
+  // TanStack member table columns
+  const memberColumns = useMemo(
     () => [
       {
-        header: "ID",
         accessorKey: "id",
+        header: "ID",
       },
       {
-        header: "Name",
         accessorKey: "name",
+        header: "Name",
       },
       {
-        header: "Email",
         accessorKey: "email",
+        header: "Email",
       },
       {
+        id: "actions",
         header: "Actions",
-        cell: ({ row }) => {
-          const member = row.original;
+        cell: ({ row }) => (
+          <div className="table-actions">
+            <button
+              type="button"
+              className="action-btn edit-btn"
+              onClick={() => handleEditMember(row.original)}
+            >
+              Edit
+            </button>
 
-          return (
-            <div className="member-actions">
-              <button
-                type="button"
-                className="edit-btn"
-                onClick={() => editMember(member)}
-              >
-                Edit
-              </button>
+            <button
+              type="button"
+              className="action-btn archive-btn"
+              onClick={() => handleArchiveMember(row.original)}
+            >
+              Archive
+            </button>
 
-              <button
-                type="button"
-                className="delete-btn"
-                onClick={() => deleteMember(member.id)}
-              >
-                Delete
-              </button>
-
-              <button
-                type="button"
-                className="archive-btn"
-                onClick={() => archiveMember(member.id)}
-              >
-                Archive
-              </button>
-            </div>
-          );
-        },
+            <button
+              type="button"
+              className="action-btn delete-btn"
+              onClick={() => handleDeleteMember(row.original.id)}
+            >
+              Delete
+            </button>
+          </div>
+        ),
       },
     ],
     [members]
   );
 
-  const table = useReactTable({
-    data: filteredMembers,
-    columns,
+  const memberTable = useReactTable({
+    data: activeMembers,
+    columns: memberColumns,
+    state: {
+      globalFilter: memberSearch,
+    },
+    onGlobalFilterChange: setMemberSearch,
     getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     initialState: {
       pagination: {
+        pageIndex: 0,
         pageSize: 5,
       },
     },
   });
 
-  // =========================
-  // RESET PAGINATION ON SEARCH
-  // =========================
+  // Plan form input
+  const handlePlanChange = (event) => {
+    const { name, value } = event.target;
 
-  const handleSearch = (value) => {
-    setSearch(value);
-    table.setPageIndex(0);
+    setPlanForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
   };
 
-  // =========================
-  // PLAN FORM RESET
-  // =========================
-
-  const resetPlanForm = () => {
-    setPlanName("");
-    setCategory("");
-    setColor("gold");
-    setPrice("");
-    setDuration("/ year");
-    setDescription("");
-    setBenefits("");
-    setEditPlanId(null);
-  };
-
-  // =========================
-  // ADD / UPDATE PLAN
-  // =========================
-
-  const handlePlanSubmit = async (e) => {
-    e.preventDefault();
-
-    if (
-      !planName.trim() ||
-      !category.trim() ||
-      !price ||
-      !description.trim() ||
-      !benefits.trim()
-    ) {
-      alert("Please fill all membership plan fields.");
-      return;
-    }
-
-    if (Number(price) < 0) {
-      alert("Price cannot be negative.");
-      return;
-    }
-
-    const planData = {
-      name: planName.trim(),
-      category: category.trim().toUpperCase(),
-      color,
-      price: Number(price),
-      duration,
-      description: description.trim(),
-      benefits: benefits
-        .split(/\n|,/)
-        .map((item) => item.trim())
-        .filter(Boolean),
-    };
+  // Add or update plan
+  const handlePlanSubmit = async (event) => {
+    event.preventDefault();
 
     try {
+      const planData = {
+        ...planForm,
+        price: Number(planForm.price),
+        benefits: planForm.benefits
+          .split("\n")
+          .map((benefit) => benefit.trim())
+          .filter(Boolean),
+      };
+
       if (editPlanId) {
         await axios.put(`${PLAN_API}/${editPlanId}`, {
           ...planData,
           id: editPlanId,
         });
 
-        alert("Membership plan updated successfully.");
+        setMessage("Membership plan updated successfully.");
       } else {
         await axios.post(PLAN_API, planData);
-
-        alert("Membership plan added successfully.");
+        setMessage("Membership plan added successfully.");
       }
 
-      resetPlanForm();
+      setPlanForm(emptyPlan);
+      setEditPlanId(null);
       fetchPlans();
     } catch (error) {
       console.error(error);
-      alert("Unable to save membership plan.");
+      setMessage("Unable to save membership plan.");
     }
   };
 
-  // =========================
-  // EDIT PLAN
-  // =========================
-
-  const editPlan = (plan) => {
-    setPlanName(plan.name || "");
-    setCategory(plan.category || "");
-    setColor(plan.color || "gold");
-    setPrice(String(plan.price ?? ""));
-    setDuration(plan.duration || "/ year");
-    setDescription(plan.description || "");
-    setBenefits((plan.benefits || []).join("\n"));
-    setEditPlanId(plan.id);
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
+  // Edit plan
+  const handleEditPlan = (plan) => {
+    setPlanForm({
+      name: plan.name || "",
+      category: plan.category || "",
+      color: plan.color || "gold",
+      price: plan.price ?? "",
+      duration: plan.duration || "/ year",
+      description: plan.description || "",
+      benefits: Array.isArray(plan.benefits)
+        ? plan.benefits.join("\n")
+        : "",
     });
+
+    setEditPlanId(plan.id);
+    setActiveTab("plans");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // =========================
-  // DELETE PLAN
-  // =========================
+  // Delete plan
+  const handleDeletePlan = async (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this membership plan?"
+    );
 
-  const deletePlan = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this plan?")) {
-      return;
-    }
+    if (!confirmDelete) return;
 
     try {
       await axios.delete(`${PLAN_API}/${id}`);
-
-      setPlans((prev) =>
-        prev.filter((plan) => plan.id !== id)
-      );
-
-      alert("Membership plan deleted successfully.");
+      setMessage("Membership plan deleted successfully.");
+      fetchPlans();
     } catch (error) {
       console.error(error);
-      alert("Unable to delete membership plan.");
+      setMessage("Unable to delete membership plan.");
     }
   };
 
-  // =========================
-  // JSX
-  // =========================
+  // Save page content
+  const savePageContent = async (content, setContent) => {
+    try {
+      setPageSaving(true);
 
-  return (
-    <div className="admin-dashboard">
+      const existingId = content.id;
+      let response;
 
-      <div className="admin-dashboard-members">
+      if (existingId) {
+        response = await axios.put(
+          `${PAGE_API}/${existingId}`,
+          content
+        );
+      } else {
+        response = await axios.post(PAGE_API, content);
+      }
 
-        {/* DASHBOARD HEADING */}
+      setContent(response.data);
+      setMessage(`${content.slug} page content saved successfully.`);
+    } catch (error) {
+      console.error(error);
+      setMessage("Unable to save page content.");
+    } finally {
+      setPageSaving(false);
+    }
+  };
 
-        <div className="dashboard-top">
+  const updateContentField = (setContent, field, value) => {
+    setContent((previous) => ({
+      ...previous,
+      [field]: value,
+    }));
+  };
+
+  // Sidebar navigation items
+  const navigationItems = [
+    { id: "overview", label: "Overview", icon: "▦" },
+    { id: "members", label: "Members", icon: "♙" },
+    { id: "archive", label: "Archive", icon: "▤" },
+    { id: "plans", label: "Membership Plans", icon: "◇" },
+    { id: "home-content", label: "Home Content", icon: "⌂" },
+    { id: "about-content", label: "About Content", icon: "ⓘ" },
+  ];
+
+  const changeTab = (tab) => {
+    setActiveTab(tab);
+    setSidebarOpen(false);
+    setMessage("");
+  };
+
+  const pageField = (label, field, content, setContent, multiline = false) => (
+    <div className="dashboard-field" key={field}>
+      <label htmlFor={field}>{label}</label>
+
+      {multiline ? (
+        <textarea
+          id={field}
+          value={content[field] || ""}
+          onChange={(event) =>
+            updateContentField(setContent, field, event.target.value)
+          }
+          rows={4}
+        />
+      ) : (
+        <input
+          id={field}
+          type="text"
+          value={content[field] || ""}
+          onChange={(event) =>
+            updateContentField(setContent, field, event.target.value)
+          }
+        />
+      )}
+    </div>
+  );
+
+  
+return (
+  <div className="admin-dashboard">
+    {/* Dashboard Layout */}
+    <div className="dashboard-layout">
+      {/* Mobile Sidebar Overlay */}
+      {sidebarOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      {/* Sidebar */}
+      <aside
+        className={`dashboard-sidebar ${
+          sidebarOpen ? "sidebar-open" : ""
+        }`}
+      >
+        <div className="sidebar-brand">
+          <div className="brand-logo">M</div>
+
           <div>
-            <span className="dashboard-subtitle">
-              ADMIN PANEL
-            </span>
-
-            <h1>Admin Dashboard</h1>
-
-            <h4>
-              Manage your members and membership plans
-            </h4>
+            <h2>MemberClub</h2>
+            <span>Admin Panel</span>
           </div>
-
-          <Link
-            to="/admin-archive"
-            className="archive-page-link"
-          >
-            View Archived Members
-          </Link>
         </div>
 
-        {/* MEMBER FORM */}
+        <div className="sidebar-menu">
+          <span className="sidebar-menu-title">MAIN MENU</span>
 
-        <section className="member-form">
+          {navigationItems.map((item) => (
+            <button
+              type="button"
+              key={item.id}
+              className={`sidebar-link ${
+                activeTab === item.id ? "active" : ""
+              }`}
+              onClick={() => changeTab(item.id)}
+            >
+              <span className="sidebar-icon">{item.icon}</span>
+              <span>{item.label}</span>
 
-          <div className="form-heading">
-            <div>
-              <span className="form-subtitle">
-                MEMBER MANAGEMENT
-              </span>
-
-              <h2>
-                {editId ? "Update Member" : "Add New Member"}
-              </h2>
-
-              <p>
-                Manage your registered member accounts
-              </p>
-            </div>
-
-            <div className="form-icon">
-              <span>👤</span>
-            </div>
-          </div>
-
-          <form onSubmit={handleMemberSubmit}>
-
-            <div className="form-fields">
-
-              <div className="form-group">
-                <label htmlFor="member-name">
-                  Member Name
-                </label>
-
-                <input
-                  id="member-name"
-                  type="text"
-                  placeholder="Enter member name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="member-email">
-                  Email Address
-                </label>
-
-                <input
-                  id="member-email"
-                  type="email"
-                  placeholder="Enter email address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="member-password">
-                  Password
-                </label>
-
-                <input
-                  id="member-password"
-                  type="password"
-                  placeholder="Enter password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-              </div>
-
-            </div>
-
-            <div className="form-actions">
-              <button
-                type="submit"
-                className="submit-btn"
-              >
-                {editId ? "Update Member" : "Add Member"}
-              </button>
-
-              {editId && (
-                <button
-                  type="button"
-                  className="cancel-btn"
-                  onClick={resetMemberForm}
-                >
-                  Cancel
-                </button>
+              {item.id === "archive" && archivedMembers.length > 0 && (
+                <span className="sidebar-count">
+                  {archivedMembers.length}
+                </span>
               )}
-            </div>
+            </button>
+          ))}
+        </div>
 
-          </form>
-        </section>
+        <div className="sidebar-footer">
+          <span className="admin-avatar">A</span>
 
-        {/* MEMBER LIST */}
+          <div>
+            <strong>Administrator</strong>
+            <span>Manage your website</span>
+          </div>
+        </div>
+      </aside>
 
-        <section className="member-list-section">
+      {/* Main Dashboard */}
+      <main className="dashboard-main">
+        {/* Dashboard Header */}
+        <div className="dashboard-header">
+          <div className="header-left">
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              aria-label="Toggle dashboard menu"
+            >
+              ☰
+            </button>
 
-          <div className="section-heading">
             <div>
-              <span className="form-subtitle">
-                REGISTERED USERS
+              <span className="header-small-text">
+                MEMBERCLUB MANAGEMENT
               </span>
 
-              <h2>All Members</h2>
-            </div>
-
-            <span className="member-count">
-              {filteredMembers.length} Members
-            </span>
-          </div>
-
-          <div className="search-filter">
-            <input
-              type="text"
-              placeholder="Search by name or email..."
-              value={search}
-              onChange={(e) => handleSearch(e.target.value)}
-            />
-          </div>
-
-          {loading && <p>Loading members...</p>}
-
-          {error && <p className="error-message">{error}</p>}
-
-          {!loading && !error && filteredMembers.length === 0 && (
-            <p>No members found.</p>
-          )}
-
-          {!loading && filteredMembers.length > 0 && (
-            <>
-              <div className="member-table-wrapper">
-                <table className="member-table">
-                  <thead>
-                    {table.getHeaderGroups().map((headerGroup) => (
-                      <tr key={headerGroup.id}>
-                        {headerGroup.headers.map((header) => (
-                          <th key={header.id}>
-                            {header.isPlaceholder
-                              ? null
-                              : typeof header.column.columnDef.header === "function"
-                                ? header.column.columnDef.header(header.getContext())
-                                : header.column.columnDef.header}
-                          </th>
-                        ))}
-                      </tr>
-                    ))}
-                  </thead>
-
-                  <tbody>
-                    {table.getRowModel().rows.map((row) => (
-                      <tr key={row.id}>
-                        {row.getVisibleCells().map((cell) => (
-                          <td key={cell.id}>
-                            {cell.column.id === "Actions"
-                              ? cell.column.columnDef.cell(cell.getContext())
-                              : cell.renderValue()}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              {/* PAGINATION */}
-
-              <div className="pagination">
-
-                <button
-                  type="button"
-                  onClick={() => table.previousPage()}
-                  disabled={!table.getCanPreviousPage()}
-                >
-                  Previous
-                </button>
-
-                {Array.from(
-                  { length: table.getPageCount() },
-                  (_, index) => (
-                    <button
-                      type="button"
-                      key={index}
-                      className={
-                        table.getState().pagination.pageIndex === index
-                          ? "active"
-                          : ""
-                      }
-                      onClick={() => table.setPageIndex(index)}
-                    >
-                      {index + 1}
-                    </button>
-                  )
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => table.nextPage()}
-                  disabled={!table.getCanNextPage()}
-                >
-                  Next
-                </button>
-
-              </div>
-            </>
-          )}
-
-        </section>
-
-        {/* MEMBERSHIP PLAN FORM */}
-
-        <section className="member-form plan-form">
-
-          <div className="form-heading">
-            <div>
-              <span className="form-subtitle">
-                MEMBERSHIP MANAGEMENT
-              </span>
-
-              <h2>
-                {editPlanId ? "Update Membership Plan" : "Add Membership Plan"}
-              </h2>
-
-              <p>
-                Create and manage membership card plans
-              </p>
-            </div>
-
-            <div className="form-icon">
-              <span>💳</span>
+              <h1>
+                {navigationItems.find(
+                  (item) => item.id === activeTab
+                )?.label}
+              </h1>
             </div>
           </div>
 
-          <form onSubmit={handlePlanSubmit}>
+          <div className="header-right">
+            <span className="admin-status-dot" />
+            <span>Admin</span>
+          </div>
+        </div>
 
-            <div className="form-fields">
+        {/* Dashboard Content */}
+        <div className="dashboard-content">
+          {message && (
+            <div className="dashboard-message">
+              <span>{message}</span>
 
-              <div className="form-group">
-                <label htmlFor="plan-name">
-                  Plan Name
-                </label>
-
-                <input
-                  id="plan-name"
-                  type="text"
-                  placeholder="Enter plan name"
-                  value={planName}
-                  onChange={(e) => setPlanName(e.target.value)}
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="plan-category">
-                  Category
-                </label>
-
-                <input
-                  id="plan-category"
-                  type="text"
-                  placeholder="Example: PREMIUM"
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="plan-color">
-                  Card Color
-                </label>
-
-                <select
-                  id="plan-color"
-                  value={color}
-                  onChange={(e) => setColor(e.target.value)}
-                >
-                  <option value="gold">Gold</option>
-                  <option value="silver">Silver</option>
-                  <option value="green">Green</option>
-                  <option value="black">Black</option>
-                </select>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="plan-price">
-                  Price
-                </label>
-
-                <input
-                  id="plan-price"
-                  type="number"
-                  min="0"
-                  placeholder="Enter price"
-                  value={price}
-                  onChange={(e) => setPrice(e.target.value)}
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="plan-duration">
-                  Duration
-                </label>
-
-                <select
-                  id="plan-duration"
-                  value={duration}
-                  onChange={(e) => setDuration(e.target.value)}
-                >
-                  <option value="/ year">Yearly</option>
-                  <option value="/ month">Monthly</option>
-                  <option value="/ lifetime">Lifetime</option>
-                </select>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="plan-description">
-                  Description
-                </label>
-
-                <input
-                  id="plan-description"
-                  type="text"
-                  placeholder="Enter plan description"
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                />
-              </div>
-
-              <div className="form-group full-width">
-                <label htmlFor="plan-benefits">
-                  Benefits (one per line or comma separated)
-                </label>
-
-                <textarea
-                  id="plan-benefits"
-                  rows="5"
-                  placeholder={"Priority Support\nSpecial Discounts\nCard can be used only 3 times"}
-                  value={benefits}
-                  onChange={(e) => setBenefits(e.target.value)}
-                />
-              </div>
-
-            </div>
-
-            <div className="form-actions">
               <button
-                type="submit"
-                className="submit-btn"
+                type="button"
+                onClick={() => setMessage("")}
               >
-                {editPlanId ? "Update Plan" : "Add Plan"}
+                ×
               </button>
-
-              {editPlanId && (
-                <button
-                  type="button"
-                  className="cancel-btn"
-                  onClick={resetPlanForm}
-                >
-                  Cancel
-                </button>
-              )}
             </div>
-
-          </form>
-        </section>
-
-        {/* MEMBERSHIP PLANS */}
-
-        <section className="plans-section">
-
-          <div className="section-heading">
-            <div>
-              <span className="form-subtitle">
-                AVAILABLE MEMBERSHIPS
-              </span>
-
-              <h2>Membership Plans</h2>
-            </div>
-
-            <span className="member-count">
-              {plans.length} Plans
-            </span>
-          </div>
-
-          {planLoading && <p>Loading membership plans...</p>}
-
-          {!planLoading && plans.length === 0 && (
-            <p>No membership plans available.</p>
           )}
 
-          {!planLoading && plans.length > 0 && (
-            <div className="plans-grid">
-
-              {plans.map((plan) => (
-                <div
-                  className={`plan-card ${plan.color || "gold"}`}
-                  key={plan.id}
-                >
-                  <span className="plan-category">
-                    {plan.category}
-                  </span>
-
-                  <h3>{plan.name}</h3>
-
-                  <div className="plan-price">
-                    ₹{Number(plan.price).toLocaleString("en-IN")}
-                    <span>{plan.duration}</span>
-                  </div>
-
-                  <p className="plan-description">
-                    {plan.description}
+          {/* OVERVIEW */}
+          {activeTab === "overview" && (
+            <section className="dashboard-section">
+              <div className="section-intro">
+                <div>
+                  <h2>Dashboard Overview</h2>
+                  <p>
+                    Here's what's happening with your MemberClub website.
                   </p>
+                </div>
 
-                  <ul>
-                    {(plan.benefits || []).map((benefit, index) => (
-                      <li key={index}>{benefit}</li>
-                    ))}
-                  </ul>
+                <button
+                  type="button"
+                  className="primary-btn"
+                  onClick={() => {
+                    fetchMembers();
+                    fetchPlans();
+                    fetchPages();
+                  }}
+                >
+                  Refresh Data
+                </button>
+              </div>
 
-                  <div className="plan-actions">
-                    <button
-                      type="button"
-                      className="edit-btn"
-                      onClick={() => editPlan(plan)}
-                    >
-                      Edit
+              <div className="overview-cards">
+                <div className="overview-card">
+                  <div className="overview-card-icon">♙</div>
+                  <span>Total Members</span>
+                  <h3>{activeMembers.length}</h3>
+                  <small>Active registered members</small>
+                </div>
+
+                <div className="overview-card">
+                  <div className="overview-card-icon">◇</div>
+                  <span>Membership Plans</span>
+                  <h3>{plans.length}</h3>
+                  <small>Available membership plans</small>
+                </div>
+
+                <div className="overview-card">
+                  <div className="overview-card-icon">▤</div>
+                  <span>Archived Members</span>
+                  <h3>{archivedMembers.length}</h3>
+                  <small>Members in archive</small>
+                </div>
+
+                <div className="overview-card">
+                  <div className="overview-card-icon">▣</div>
+                  <span>Website Pages</span>
+                  <h3>2</h3>
+                  <small>Home and About content</small>
+                </div>
+              </div>
+
+              <div className="overview-bottom">
+                <div className="overview-panel">
+                  <h3>Quick Actions</h3>
+                  <p>Choose a section to manage your website.</p>
+
+                  <div className="quick-actions">
+                    <button onClick={() => changeTab("members")}>
+                      Manage Members
                     </button>
-
-                    <button
-                      type="button"
-                      className="delete-btn"
-                      onClick={() => deletePlan(plan.id)}
-                    >
-                      Delete
+                    <button onClick={() => changeTab("plans")}>
+                      Manage Plans
+                    </button>
+                    <button onClick={() => changeTab("home-content")}>
+                      Edit Home Page
+                    </button>
+                    <button onClick={() => changeTab("about-content")}>
+                      Edit About Page
                     </button>
                   </div>
                 </div>
-              ))}
 
-            </div>
+                <div className="overview-panel">
+                  <h3>System Status</h3>
+
+                  <div className="status-row">
+                    <span>Members API</span>
+                    <strong className={memberError ? "status-error" : ""}>
+                      {memberLoading
+                        ? "Loading"
+                        : memberError
+                        ? "Error"
+                        : "Connected"}
+                    </strong>
+                  </div>
+
+                  <div className="status-row">
+                    <span>Plans API</span>
+                    <strong className={planError ? "status-error" : ""}>
+                      {planLoading
+                        ? "Loading"
+                        : planError
+                        ? "Error"
+                        : "Connected"}
+                    </strong>
+                  </div>
+
+                  <div className="status-row">
+                    <span>Page Content API</span>
+                    <strong>
+                      {pageLoading ? "Loading" : "Checked"}
+                    </strong>
+                  </div>
+                </div>
+              </div>
+            </section>
           )}
 
-        </section>
+          {/* MEMBERS */}
+          {activeTab === "members" && (
+            <section className="dashboard-section">
+              <div className="section-intro">
+                <div>
+                  <h2>Member Management</h2>
+                  <p>
+                    Add, update, search and manage registered members.
+                  </p>
+                </div>
+              </div>
 
-      </div>
+              <div className="dashboard-panel">
+                <div className="panel-heading">
+                  <div>
+                    <h3>
+                      {editMemberId ? "Update Member" : "Add New Member"}
+                    </h3>
+                    <p>Enter the member information below.</p>
+                  </div>
+                </div>
+
+                <form
+                  className="dashboard-form"
+                  onSubmit={handleMemberSubmit}
+                >
+                  <div className="form-grid">
+                    <div className="dashboard-field">
+                      <label htmlFor="member-name">Full Name</label>
+                      <input
+                        id="member-name"
+                        type="text"
+                        name="name"
+                        value={memberForm.name}
+                        onChange={handleMemberChange}
+                        placeholder="Enter full name"
+                        required
+                      />
+                    </div>
+
+                    <div className="dashboard-field">
+                      <label htmlFor="member-email">Email Address</label>
+                      <input
+                        id="member-email"
+                        type="email"
+                        name="email"
+                        value={memberForm.email}
+                        onChange={handleMemberChange}
+                        placeholder="Enter email address"
+                        required
+                      />
+                    </div>
+
+                    <div className="dashboard-field">
+                      <label htmlFor="member-password">
+                        Password{" "}
+                        {editMemberId &&
+                          "(Leave blank to keep current password)"}
+                      </label>
+                      <input
+                        id="member-password"
+                        type="password"
+                        name="password"
+                        value={memberForm.password}
+                        onChange={handleMemberChange}
+                        placeholder="Enter password"
+                        required={!editMemberId}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-buttons">
+                    <button type="submit" className="primary-btn">
+                      {editMemberId ? "Update Member" : "Add Member"}
+                    </button>
+
+                    {editMemberId && (
+                      <button
+                        type="button"
+                        className="secondary-btn"
+                        onClick={clearMemberForm}
+                      >
+                        Cancel Edit
+                      </button>
+                    )}
+                  </div>
+                </form>
+              </div>
+
+              <div className="dashboard-panel">
+                <div className="panel-heading panel-heading-responsive">
+                  <div>
+                    <h3>All Members</h3>
+                    <p>{activeMembers.length} active members</p>
+                  </div>
+
+                  <input
+                    className="table-search"
+                    type="search"
+                    value={memberSearch}
+                    onChange={(event) => {
+                      setMemberSearch(event.target.value);
+                      memberTable.setPageIndex(0);
+                    }}
+                    placeholder="Search members..."
+                  />
+                </div>
+
+                {memberLoading ? (
+                  <p className="table-message">Loading members...</p>
+                ) : memberError ? (
+                  <div className="table-message">
+                    <p>{memberError}</p>
+                    <button className="primary-btn" onClick={fetchMembers}>
+                      Try Again
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <div className="table-wrapper">
+                      <table className="dashboard-table">
+                        <thead>
+                          {memberTable.getHeaderGroups().map((headerGroup) => (
+                            <tr key={headerGroup.id}>
+                              {headerGroup.headers.map((header) => (
+                                <th key={header.id}>
+                                  {flexRender(
+                                    header.column.columnDef.header,
+                                    header.getContext()
+                                  )}
+                                </th>
+                              ))}
+                            </tr>
+                          ))}
+                        </thead>
+
+                        <tbody>
+                          {memberTable.getRowModel().rows.length > 0 ? (
+                            memberTable.getRowModel().rows.map((row) => (
+                              <tr key={row.id}>
+                                {row.getVisibleCells().map((cell) => (
+                                  <td key={cell.id}>
+                                    {flexRender(
+                                      cell.column.columnDef.cell,
+                                      cell.getContext()
+                                    )}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))
+                          ) : (
+                            <tr>
+                              <td colSpan={memberColumns.length}>
+                                No members found.
+                              </td>
+                            </tr>
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div className="table-pagination">
+                      <span>
+                        Page{" "}
+                        {memberTable.getState().pagination.pageIndex + 1} of{" "}
+                        {Math.max(memberTable.getPageCount(), 1)}
+                      </span>
+
+                      <div>
+                        <button
+                          type="button"
+                          onClick={() => memberTable.previousPage()}
+                          disabled={!memberTable.getCanPreviousPage()}
+                        >
+                          Previous
+                        </button>
+
+                        {Array.from(
+                          { length: memberTable.getPageCount() },
+                          (_, index) => (
+                            <button
+                              type="button"
+                              key={index}
+                              className={
+                                memberTable.getState().pagination.pageIndex === index
+                                  ? "current-page"
+                                  : ""
+                              }
+                              onClick={() => memberTable.setPageIndex(index)}
+                            >
+                              {index + 1}
+                            </button>
+                          )
+                        )}
+
+                        <button
+                          type="button"
+                          onClick={() => memberTable.nextPage()}
+                          disabled={!memberTable.getCanNextPage()}
+                        >
+                          Next
+                        </button>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* ARCHIVE */}
+          {activeTab === "archive" && (
+            <section className="dashboard-section">
+              <div className="section-intro">
+                <div>
+                  <h2>Archived Members</h2>
+                  <p>Restore members or permanently remove them.</p>
+                </div>
+              </div>
+
+              <div className="dashboard-panel">
+                {archivedMembers.length === 0 ? (
+                  <p className="table-message">
+                    No archived members found.
+                  </p>
+                ) : (
+                  <div className="table-wrapper">
+                    <table className="dashboard-table">
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>Name</th>
+                          <th>Email</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        {archivedMembers.map((member) => (
+                          <tr key={member.id}>
+                            <td>{member.id}</td>
+                            <td>{member.name}</td>
+                            <td>{member.email}</td>
+                            <td>
+                              <div className="table-actions">
+                                <button
+                                  className="action-btn restore-btn"
+                                  onClick={() => handleRestoreMember(member)}
+                                >
+                                  Restore
+                                </button>
+
+                                <button
+                                  className="action-btn delete-btn"
+                                  onClick={() => handleDeleteMember(member.id)}
+                                >
+                                  Delete
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* PLANS */}
+          {activeTab === "plans" && (
+            <section className="dashboard-section">
+              <div className="section-intro">
+                <div>
+                  <h2>Membership Plans</h2>
+                  <p>Create and manage your available membership plans.</p>
+                </div>
+              </div>
+
+              <div className="dashboard-panel">
+                <div className="panel-heading">
+                  <div>
+                    <h3>
+                      {editPlanId ? "Update Plan" : "Create New Plan"}
+                    </h3>
+                    <p>Enter the membership plan details.</p>
+                  </div>
+                </div>
+
+                <form className="dashboard-form" onSubmit={handlePlanSubmit}>
+                  <div className="form-grid">
+                    <div className="dashboard-field">
+                      <label htmlFor="plan-name">Plan Name</label>
+                      <input
+                        id="plan-name"
+                        name="name"
+                        value={planForm.name}
+                        onChange={handlePlanChange}
+                        placeholder="Enter plan name"
+                        required
+                      />
+                    </div>
+
+                    <div className="dashboard-field">
+                      <label htmlFor="plan-category">Category</label>
+                      <input
+                        id="plan-category"
+                        name="category"
+                        value={planForm.category}
+                        onChange={handlePlanChange}
+                        placeholder="e.g. PREMIUM"
+                        required
+                      />
+                    </div>
+
+                    <div className="dashboard-field">
+                      <label htmlFor="plan-price">Price (₹)</label>
+                      <input
+                        id="plan-price"
+                        type="number"
+                        min="0"
+                        name="price"
+                        value={planForm.price}
+                        onChange={handlePlanChange}
+                        placeholder="Enter price"
+                        required
+                      />
+                    </div>
+
+                    <div className="dashboard-field">
+                      <label htmlFor="plan-duration">Duration</label>
+                      <input
+                        id="plan-duration"
+                        name="duration"
+                        value={planForm.duration}
+                        onChange={handlePlanChange}
+                        placeholder="/ year"
+                      />
+                    </div>
+
+                    <div className="dashboard-field">
+                      <label htmlFor="plan-color">Plan Color</label>
+                      <select
+                        id="plan-color"
+                        name="color"
+                        value={planForm.color}
+                        onChange={handlePlanChange}
+                      >
+                        <option value="gold">Gold</option>
+                        <option value="silver">Silver</option>
+                        <option value="green">Green</option>
+                      </select>
+                    </div>
+
+                    <div className="dashboard-field field-full">
+                      <label htmlFor="plan-description">Description</label>
+                      <textarea
+                        id="plan-description"
+                        name="description"
+                        value={planForm.description}
+                        onChange={handlePlanChange}
+                        rows={3}
+                        placeholder="Write a short description"
+                        required
+                      />
+                    </div>
+
+                    <div className="dashboard-field field-full">
+                      <label htmlFor="plan-benefits">
+                        Benefits (Enter one benefit per line)
+                      </label>
+                      <textarea
+                        id="plan-benefits"
+                        name="benefits"
+                        value={planForm.benefits}
+                        onChange={handlePlanChange}
+                        rows={5}
+                        placeholder={"Exclusive events\nPriority entry\nSpecial discounts"}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-buttons">
+                    <button type="submit" className="primary-btn">
+                      {editPlanId ? "Update Plan" : "Add Plan"}
+                    </button>
+
+                    {editPlanId && (
+                      <button
+                        type="button"
+                        className="secondary-btn"
+                        onClick={() => {
+                          setPlanForm(emptyPlan);
+                          setEditPlanId(null);
+                        }}
+                      >
+                        Cancel Edit
+                      </button>
+                    )}
+                  </div>
+                </form>
+              </div>
+
+              <div className="panel-heading plans-list-heading">
+                <div>
+                  <h3>Available Plans</h3>
+                  <p>{plans.length} membership plans</p>
+                </div>
+              </div>
+
+              {planLoading ? (
+                <p className="table-message">Loading plans...</p>
+              ) : planError ? (
+                <p className="table-message">{planError}</p>
+              ) : plans.length === 0 ? (
+                <p className="table-message">No plans available.</p>
+              ) : (
+                <div className="plans-grid">
+                  {plans.map((plan) => (
+                    <article
+                      className={`dashboard-plan-card ${plan.color || ""}`}
+                      key={plan.id}
+                    >
+                      <div className="plan-card-top">
+                        <span>{plan.category}</span>
+                        <span className="plan-card-symbol">
+                          {plan.color === "gold"
+                            ? "🏆"
+                            : plan.color === "silver"
+                            ? "💎"
+                            : "🌿"}
+                        </span>
+                      </div>
+
+                      <h3>{plan.name}</h3>
+                      <p>{plan.description}</p>
+
+                      <div className="plan-card-price">
+                        ₹{Number(plan.price).toLocaleString("en-IN")}
+                        <small>{plan.duration || "/ year"}</small>
+                      </div>
+
+                      <div className="plan-benefits-list">
+                        <strong>Plan Benefits</strong>
+                        <ul>
+                          {(plan.benefits || []).map((benefit, index) => (
+                            <li key={`${plan.id}-${index}`}>{benefit}</li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="plan-card-actions">
+                        <button
+                          className="action-btn edit-btn"
+                          onClick={() => handleEditPlan(plan)}
+                        >
+                          Edit
+                        </button>
+
+                        <button
+                          className="action-btn delete-btn"
+                          onClick={() => handleDeletePlan(plan.id)}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* HOME CONTENT */}
+          {activeTab === "home-content" && (
+            <section className="dashboard-section">
+              <div className="section-intro">
+                <div>
+                  <h2>Home Page Content</h2>
+                  <p>Edit the text and images displayed on your Home page.</p>
+                </div>
+              </div>
+
+              {pageLoading ? (
+                <p className="table-message">Loading page content...</p>
+              ) : (
+                <>
+                  <div className="dashboard-panel">
+                    <div className="panel-heading">
+                      <div>
+                        <h3>Hero Section</h3>
+                        <p>Main banner content at the top of the Home page.</p>
+                      </div>
+                    </div>
+
+                    <div className="form-grid">
+                      {pageField("Hero Tag", "heroTag", homeContent, setHomeContent)}
+                      {pageField("Hero Image URL", "heroImage", homeContent, setHomeContent)}
+                      {pageField("Main Heading", "heroTitle", homeContent, setHomeContent)}
+                      {pageField("Highlighted Heading", "heroHighlight", homeContent, setHomeContent)}
+                      {pageField("Hero Description", "heroDescription", homeContent, setHomeContent, true)}
+                    </div>
+
+                    {homeContent.heroImage && (
+                      <img
+                        className="content-image-preview"
+                        src={homeContent.heroImage}
+                        alt="Home hero preview"
+                      />
+                    )}
+                  </div>
+
+                  <div className="dashboard-panel">
+                    <div className="panel-heading">
+                      <div>
+                        <h3>Introduction Section</h3>
+                        <p>Content displayed below the hero banner.</p>
+                      </div>
+                    </div>
+
+                    <div className="form-grid">
+                      {pageField("Section Tag", "introTag", homeContent, setHomeContent)}
+                      {pageField("Image URL", "introImage", homeContent, setHomeContent)}
+                      {pageField("Main Heading", "introTitle", homeContent, setHomeContent)}
+                      {pageField("Highlighted Heading", "introHighlight", homeContent, setHomeContent)}
+                      {pageField("First Paragraph", "introDescription", homeContent, setHomeContent, true)}
+                      {pageField("Second Paragraph", "introSecondDescription", homeContent, setHomeContent, true)}
+                    </div>
+
+                    {homeContent.introImage && (
+                      <img
+                        className="content-image-preview"
+                        src={homeContent.introImage}
+                        alt="Introduction preview"
+                      />
+                    )}
+                  </div>
+
+                  <div className="dashboard-panel">
+                    <div className="panel-heading">
+                      <div>
+                        <h3>Call To Action Section</h3>
+                        <p>Final promotional section on the Home page.</p>
+                      </div>
+                    </div>
+
+                    <div className="form-grid">
+                      {pageField("Section Tag", "ctaTag", homeContent, setHomeContent)}
+                      {pageField("Main Heading", "ctaTitle", homeContent, setHomeContent)}
+                      {pageField("Highlighted Heading", "ctaHighlight", homeContent, setHomeContent)}
+                      {pageField("Description", "ctaDescription", homeContent, setHomeContent, true)}
+                    </div>
+                  </div>
+
+                  <div className="content-save-row">
+                    <button
+                      type="button"
+                      className="primary-btn"
+                      disabled={pageSaving}
+                      onClick={() =>
+                        savePageContent(homeContent, setHomeContent)
+                      }
+                    >
+                      {pageSaving ? "Saving..." : "Save Home Content"}
+                    </button>
+                  </div>
+                </>
+              )}
+            </section>
+          )}
+
+          {/* ABOUT CONTENT */}
+          {activeTab === "about-content" && (
+            <section className="dashboard-section">
+              <div className="section-intro">
+                <div>
+                  <h2>About Page Content</h2>
+                  <p>Edit the main information displayed on your About page.</p>
+                </div>
+              </div>
+
+              {pageLoading ? (
+                <p className="table-message">Loading page content...</p>
+              ) : (
+                <div className="dashboard-panel">
+                  <div className="panel-heading">
+                    <div>
+                      <h3>About Page Information</h3>
+                      <p>Update the title, subtitle, description and image.</p>
+                    </div>
+                  </div>
+
+                  <div className="form-grid">
+                    {pageField("Page Title", "title", aboutContent, setAboutContent)}
+                    {pageField("Subtitle", "subtitle", aboutContent, setAboutContent)}
+                    {pageField("Image URL", "image", aboutContent, setAboutContent)}
+                    {pageField("Description", "description", aboutContent, setAboutContent, true)}
+                  </div>
+
+                  {aboutContent.image && (
+                    <img
+                      className="content-image-preview"
+                      src={aboutContent.image}
+                      alt="About page preview"
+                    />
+                  )}
+
+                  <div className="content-save-row">
+                    <button
+                      type="button"
+                      className="primary-btn"
+                      disabled={pageSaving}
+                      onClick={() =>
+                        savePageContent(aboutContent, setAboutContent)
+                      }
+                    >
+                      {pageSaving ? "Saving..." : "Save About Content"}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </section>
+          )}
+        </div>
+      </main>
     </div>
-  );
+  </div>
+);
+
 };
 
 export default AdminDashboard;

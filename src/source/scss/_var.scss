@@ -1,6 +1,8 @@
+
 // =================================
 // PRIMARY FONT
 // =================================
+
 $primary-font: "Poppins", sans-serif;
 
 // =================================
@@ -19,6 +21,7 @@ $body-bg: #F5F5F5;
 $card-bg: #FFFFFF;
 $section-bg: #FFFFFF;
 $dark-bg: #111111;
+$sidebar-bg: #171717;
 
 // =================================
 // TEXT COLORS
@@ -28,6 +31,8 @@ $heading-color: #111111;
 $text-color: #444444;
 $light-text: #777777;
 $white-color: #FFFFFF;
+$sidebar-text: #BDBDBD;
+$sidebar-muted: #A5A5A5;
 
 // =================================
 // BUTTON COLORS
@@ -38,8 +43,27 @@ $button-hover: #991B1B;
 $button-text: #FFFFFF;
 
 // =================================
+// STATUS COLORS
+// =================================
+
+$success-color: #15803D;
+$danger-color: #DC2626;
+
+// =================================
 // BORDER COLORS
 // =================================
 
 $border-color: #E5E5E5;
 $border-radius: 8px;
+$card-radius: 12px;
+$sidebar-border: #303030;
+
+// =================================
+// ADDITIONAL UI COLORS
+// =================================
+
+$input-placeholder: #AAAAAA;
+$table-header-bg: #F8F8F8;
+$table-hover-bg: #FFFAFA;
+$soft-red-bg: #FFF0F0;
+$soft-gray-bg: #F3F3F3;

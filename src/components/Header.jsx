@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { ShoppingCart, Menu, X } from "lucide-react";
 
@@ -8,10 +8,14 @@ import "../assets/css/header.css";
 
 const Header = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const dispatch = useDispatch();
 
   // Mobile menu state
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Sticky header state
+  const [isSticky, setIsSticky] = useState(false);
 
   // Member session
   const [member, setMember] = useState(() => {
@@ -58,7 +62,6 @@ const Header = () => {
         const adminData = sessionStorage.getItem("loggedInAdmin");
 
         const loggedMember = memberData ? JSON.parse(memberData) : null;
-
         const loggedAdmin = adminData ? JSON.parse(adminData) : null;
 
         setMember(loggedMember);
@@ -82,6 +85,46 @@ const Header = () => {
       window.removeEventListener("adminLogin", updateSession);
     };
   }, [dispatch]);
+
+  // Sticky header on scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsSticky(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  // Close menu when route changes
+  useEffect(() => {
+    closeMenu();
+  }, [location.pathname]);
+
+  // Plans navigation
+  const handlePlansClick = (e) => {
+    e.preventDefault();
+    closeMenu();
+
+    const scrollToPlans = () => {
+      document.getElementById("membership-plans")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    };
+
+    if (location.pathname !== "/") {
+      navigate("/");
+      setTimeout(scrollToPlans, 300);
+    } else {
+      scrollToPlans();
+    }
+  };
 
   // Logout
   const handleLogout = () => {
@@ -110,7 +153,7 @@ const Header = () => {
   const isLoggedIn = member || admin;
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${isSticky ? "is-sticky" : ""}`}>
       <div className="header-container">
         {/* Logo */}
         <Link to="/" className="logo" onClick={closeMenu}>
@@ -136,9 +179,30 @@ const Header = () => {
           id="header-navigation"
           className={`header-nav ${menuOpen ? "active" : ""}`}
         >
-          <Link to="/" onClick={closeMenu}>
+          <Link
+            to="/"
+            className={location.pathname === "/" ? "active" : ""}
+            onClick={closeMenu}
+          >
             Home
           </Link>
+
+          <Link
+            to="/about"
+            className={location.pathname === "/about" ? "active" : ""}
+            onClick={closeMenu}
+          >
+            About
+          </Link>
+
+          {/* Plans */}
+          <a
+            href="/#membership-plans"
+            className="plans-link"
+            onClick={handlePlansClick}
+          >
+            Plans
+          </a>
 
           {/* Cart - Members only */}
           {!admin && (
@@ -149,7 +213,6 @@ const Header = () => {
               aria-label={`Shopping cart with ${cartCount} items`}
             >
               <ShoppingCart size={23} strokeWidth={2} />
-
               <span className="cart-count">{cartCount}</span>
             </Link>
           )}
@@ -172,7 +235,19 @@ const Header = () => {
               )}
 
               {/* Admin Label */}
-              {admin && <span className="admin-label">Admin</span>}
+              {/* Admin Dashboard Link */}
+              {admin && (
+                <Link
+                  to="/admin-dashboard"
+                  className={`admin-label ${
+                    location.pathname === "/admin-dashboard" ? "active" : ""
+                  }`}
+                  title="Go to Admin Dashboard"
+                  onClick={closeMenu}
+                >
+                  Admin
+                </Link>
+              )}
 
               {/* Logout */}
               <button

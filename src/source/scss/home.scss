@@ -1,12 +1,16 @@
+
 @use "var" as *;
 
+// ==========================================
 // HOME PAGE
+// ==========================================
+
 .home-page {
   width: 100%;
   min-height: 100vh;
-  font-family: $primary-font;
-  background-color: $body-bg;
   overflow: hidden;
+  font-family: $primary-font;
+  background: $body-bg;
 
   .container {
     width: 90%;
@@ -14,145 +18,455 @@
     margin: 0 auto;
   }
 
-  // HERO SECTION
+  // ==========================================
+  // HERO BANNER
+  // ==========================================
+
   .home-hero {
-    padding: 90px 0;
-    background: linear-gradient(135deg, #111111, #292929);
-    text-align: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding: 150px 0 100px;
+    overflow: hidden;
+    background: $dark-bg;
+
+    .hero-background {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        90deg,
+        rgba(10, 5, 8, 0.94) 0%,
+        rgba(65, 8, 25, 0.76) 48%,
+        rgba(10, 5, 8, 0.35) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
 
     .hero-tag {
       display: inline-block;
-      margin-bottom: 18px;
-      color: #facc15;
+      margin-bottom: 22px;
+      color: $primary-color;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 3px;
     }
 
     h1 {
-      max-width: 750px;
-      margin: 0 auto 20px;
+      max-width: 880px;
+      margin: 0 0 25px;
       color: $white-color;
-      font-size: 48px;
-      font-weight: 700;
-      line-height: 1.3;
-      text-align: center;
+      font-size: clamp(42px, 5.5vw, 72px);
+      font-weight: 800;
+      line-height: 1.15;
 
       span {
-        color: #facc15;
+        display: block;
+        color: $primary-color;
       }
     }
 
     p {
-      max-width: 620px;
-      margin: 0 auto 30px;
-      color: #cccccc;
+      max-width: 590px;
+      margin: 0 0 35px;
+      color: $light-text;
       font-size: 15px;
-      line-height: 1.8;
+      line-height: 1.9;
+    }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .hero-btn,
+    .hero-btn-outline {
+      display: inline-block;
+      padding: 15px 30px;
+      border: 1px solid $primary-color;
+      border-radius: $border-radius;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.3s ease;
     }
 
     .hero-btn {
-      display: inline-block;
-      padding: 13px 28px;
-      border-radius: 7px;
-      background-color: $primary-color;
-      color: $white-color;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: 0.3s ease;
+      background: $button-bg;
+      color: $button-text;
 
       &:hover {
-        background-color: $accent-color;
-        transform: translateY(-3px);
+        background: $button-hover;
+        border-color: $button-hover;
+        transform: translateY(-4px);
+      }
+    }
+
+    .hero-btn-outline {
+      background: transparent;
+      color: $white-color;
+
+      &:hover {
+        background: $primary-color;
+        transform: translateY(-4px);
+      }
+    }
+
+    .hero-bottom-text {
+      position: absolute;
+      right: 5%;
+      bottom: 30px;
+      z-index: 2;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+  }
+
+  // ==========================================
+  // ABOUT MEMBERCLUB
+  // ==========================================
+
+  .home-about {
+    padding: 100px 0;
+    background: $dark-bg;
+    color: $white-color;
+
+    .about-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 65px;
+    }
+
+    .about-image {
+      width: 100%;
+      height: 440px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      &:hover img {
+        transform: scale(1.06);
+      }
+    }
+
+    .about-text {
+      min-width: 0;
+
+      .section-tag {
+        display: inline-block;
+        margin-bottom: 10px;
+        color: $primary-color;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+      }
+
+      h2 {
+        margin: 18px 0;
+        color: $white-color;
+        font-size: clamp(30px, 4vw, 46px);
+        font-weight: 800;
+        line-height: 1.2;
+        overflow-wrap: break-word;
+
+        span {
+          display: block;
+          color: $primary-color;
+        }
+      }
+
+      p {
+        margin: 0 0 18px;
+        color: $light-text;
+        font-size: 14px;
+        line-height: 1.9;
+      }
+
+      .about-btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 12px;
+        padding: 14px 28px;
+        border: 1px solid $primary-color;
+        border-radius: $border-radius;
+        color: $white-color;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: 0.3s ease;
+
+        &:hover {
+          background: $primary-color;
+          transform: translateY(-3px);
+        }
       }
     }
   }
 
-  // MEMBERSHIP SECTION
-  .membership-section {
-    padding: 80px 0;
+  // ==========================================
+  // REGISTER AND LOGIN CTA
+  // ==========================================
 
-    .section-heading {
-      margin-bottom: 45px;
-      text-align: center;
-      display: block;
+  .home-cta {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 20px;
+    overflow: hidden;
+    background:
+      radial-gradient(
+        circle at 50% 0%,
+        rgba(220, 38, 38, 0.18),
+        transparent 60%
+      ),
+      $dark-bg;
+    text-align: center;
+
+    .cta-content {
+      width: 100%;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .cta-tag {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: $primary-color;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    h2 {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto 22px;
+      color: $white-color;
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 800;
+      line-height: 1.2;
+      overflow-wrap: break-word;
 
       span {
+        display: block;
+        margin-top: 5px;
+        color: $primary-color;
+      }
+    }
+
+    p {
+      max-width: 680px;
+      margin: 0 auto 35px;
+      color: $light-text;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 190px;
+      padding: 15px 28px;
+      border: 1px solid $primary-color;
+      border-radius: $border-radius;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.3s ease;
+
+      &:hover {
+        transform: translateY(-4px);
+      }
+    }
+
+    .register-btn {
+      background: $button-bg;
+      color: $button-text;
+
+      &:hover {
+        background: $button-hover;
+        border-color: $button-hover;
+      }
+    }
+
+    .login-btn {
+      background: transparent;
+      color: $white-color;
+
+      &:hover {
+        background: $white-color;
+        border-color: $white-color;
+        color: $secondary-color;
+      }
+    }
+  }
+
+  // ==========================================
+  // MEMBERSHIP SECTION
+  // ==========================================
+
+  .membership-section {
+    padding: 90px 0;
+    background: $body-bg;
+
+    .section-heading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto 55px;
+      text-align: center;
+
+      > span {
+        display: block;
+        margin-bottom: 12px;
         color: $primary-color;
         font-size: 12px;
         font-weight: 700;
-        letter-spacing: 2px;
+        letter-spacing: 3px;
+        line-height: 1.5;
       }
 
       h2 {
-        margin: 12px 0;
+        width: 100%;
+        margin: 0 0 15px;
         color: $heading-color;
-        font-size: 34px;
-        font-weight: 700;
+        font-size: clamp(28px, 3.5vw, 40px);
+        font-weight: 800;
+        line-height: 1.25;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: break-word;
       }
 
       p {
+        width: 100%;
+        max-width: 550px;
+        margin: 0 auto;
         color: $light-text;
         font-size: 14px;
-        line-height: 1.7;
+        line-height: 1.8;
+        text-align: center;
       }
     }
 
-    // MEMBERSHIP GRID
+    .plans-message {
+      padding: 25px;
+      color: $text-color;
+      text-align: center;
+
+      button {
+        margin-top: 15px;
+        padding: 10px 22px;
+        border: 0;
+        border-radius: $border-radius;
+        background: $button-bg;
+        color: $button-text;
+        cursor: pointer;
+
+        &:hover {
+          background: $button-hover;
+        }
+      }
+    }
+
     .membership-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 25px;
       align-items: stretch;
+      gap: 28px;
     }
 
-    // COMMON CARD
     .membership-card {
       display: flex;
       flex-direction: column;
       min-width: 0;
-      padding: 28px;
-      border: 1px solid transparent;
+      padding: 30px;
+      border: 1px solid $border-color;
+      border-top: 4px solid transparent;
       border-radius: 14px;
-      background-color: $card-bg;
-      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
-      transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+      background: $card-bg;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
 
       &:hover {
         transform: translateY(-8px);
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        box-shadow: 0 18px 35px rgba(0, 0, 0, 0.11);
       }
 
       .card-top {
         .plan-category {
           display: inline-block;
-          padding: 6px 12px;
-          border-radius: 20px;
+          padding: 7px 14px;
+          border-radius: 30px;
           font-size: 10px;
           font-weight: 700;
           letter-spacing: 1px;
         }
 
         .card-symbol {
-          margin: 20px 0 10px;
-          font-size: 38px;
+          margin: 22px 0 14px;
+          font-size: 40px;
         }
 
         h3 {
-          margin-bottom: 10px;
-          font-size: 21px;
-          font-weight: 700;
-          overflow-wrap: anywhere;
+          margin: 0 0 12px;
+          color: $heading-color;
+          font-size: 22px;
+          font-weight: 800;
+          line-height: 1.3;
         }
 
         p {
           min-height: 65px;
+          margin: 0;
           color: $light-text;
           font-size: 13px;
-          line-height: 1.7;
+          line-height: 1.8;
         }
       }
 
@@ -160,15 +474,16 @@
         display: flex;
         align-items: baseline;
         flex-wrap: wrap;
-        gap: 7px;
+        gap: 8px;
         margin: 20px 0;
-        padding: 18px 0;
+        padding: 20px 0;
         border-top: 1px solid $border-color;
         border-bottom: 1px solid $border-color;
 
         h2 {
-          font-size: 29px;
-          font-weight: 700;
+          margin: 0;
+          font-size: 30px;
+          font-weight: 800;
         }
 
         span {
@@ -181,9 +496,10 @@
         flex: 1;
 
         h4 {
-          margin-bottom: 18px;
+          margin: 0 0 20px;
           color: $heading-color;
           font-size: 14px;
+          font-weight: 700;
         }
 
         ul {
@@ -204,30 +520,34 @@
 
         .benefit-check {
           flex-shrink: 0;
-          font-size: 15px;
-          font-weight: 700;
+          font-weight: 800;
         }
       }
 
       .membership-btn {
-        display: block;
         width: 100%;
         margin-top: 25px;
-        padding: 13px;
-        border-radius: 7px;
-        text-align: center;
-        text-decoration: none;
+        padding: 14px;
+        border: 0;
+        border-radius: $border-radius;
+        color: $white-color;
+        font-family: $primary-font;
         font-size: 13px;
-        font-weight: 600;
+        font-weight: 700;
+        cursor: pointer;
         transition: 0.3s ease;
+
+        &:hover {
+          transform: translateY(-3px);
+        }
       }
 
-      // GOLD CARD
+      // GOLD PLAN
       &.gold {
-        border-color: #e6c46a;
+        border-top-color: #c49319;
 
         .plan-category {
-          background-color: #fff0c2;
+          background: #fff2cf;
           color: #916300;
         }
 
@@ -238,21 +558,20 @@
         }
 
         .membership-btn {
-          background-color: #b8860b;
-          color: $white-color;
+          background: #b8860b;
 
           &:hover {
-            background-color: #8d6508;
+            background: #8d6508;
           }
         }
       }
 
-      // SILVER CARD
+      // SILVER PLAN
       &.silver {
-        border-color: #c7cdd4;
+        border-top-color: #737d89;
 
         .plan-category {
-          background-color: #e9edf1;
+          background: #e9edf1;
           color: #58616b;
         }
 
@@ -263,21 +582,20 @@
         }
 
         .membership-btn {
-          background-color: #68717d;
-          color: $white-color;
+          background: #68717d;
 
           &:hover {
-            background-color: #444c56;
+            background: #444c56;
           }
         }
       }
 
-      // GREEN CARD
+      // GREEN PLAN
       &.green {
-        border-color: #a8d8b5;
+        border-top-color: #27834a;
 
         .plan-category {
-          background-color: #e0f3e5;
+          background: #e0f3e5;
           color: #267a40;
         }
 
@@ -288,60 +606,63 @@
         }
 
         .membership-btn {
-          background-color: #27834a;
-          color: $white-color;
+          background: #27834a;
 
           &:hover {
-            background-color: #185d32;
+            background: #185d32;
           }
         }
       }
     }
   }
-
-  // FOOTER
-  .home-footer {
-    padding: 22px 0;
-    background-color: $secondary-color;
-    text-align: center;
-
-    p {
-      margin: 0;
-      color: #cccccc;
-      font-size: 12px;
-      line-height: 1.6;
-    }
-  }
 }
 
-// LAPTOP RESPONSIVE
-@media (max-width: 1100px) {
-  .home-page {
-    .membership-section {
-      .membership-grid {
-        gap: 18px;
-      }
+// ==========================================
+// HOME PAGE HEADER - STICKY OVER HERO
+// ==========================================
 
-      .membership-card {
-        padding: 22px;
-      }
-    }
-  }
+body:has(.home-page) header {
+  position: sticky !important;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  margin-bottom: -80px;
+  background: rgba(17, 17, 17, 0.45) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
 }
 
-// TABLET RESPONSIVE
+// ==========================================
+// TABLET
+// ==========================================
+
 @media (max-width: 900px) {
   .home-page {
     .home-hero {
-      padding: 75px 0;
+      padding: 140px 0 90px;
 
       h1 {
-        font-size: 40px;
+        font-size: 45px;
+      }
+    }
+
+    .home-about {
+      padding: 75px 0;
+
+      .about-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .about-image {
+        height: 380px;
       }
     }
 
     .membership-section {
-      padding: 65px 0;
+      padding: 75px 0;
 
       .membership-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -355,7 +676,10 @@
   }
 }
 
-// MOBILE RESPONSIVE
+// ==========================================
+// MOBILE
+// ==========================================
+
 @media (max-width: 600px) {
   .home-page {
     .container {
@@ -363,59 +687,128 @@
     }
 
     .home-hero {
-      padding: 65px 0;
+      min-height: 100svh;
+      padding: 125px 0 80px;
+
+      .hero-content {
+        width: 92%;
+      }
+
+      .hero-background {
+        object-position: 60% center;
+      }
+
+      .hero-overlay {
+        background: linear-gradient(
+          90deg,
+          rgba(10, 5, 8, 0.92),
+          rgba(20, 5, 12, 0.68)
+        );
+      }
+
+      h1 {
+        font-size: 34px;
+        line-height: 1.3;
+      }
+
+      p {
+        font-size: 13px;
+      }
 
       .hero-tag {
         font-size: 10px;
         letter-spacing: 1.5px;
       }
 
-      h1 {
-        font-size: 32px;
-        line-height: 1.35;
+      .hero-buttons {
+        align-items: flex-start;
+        flex-direction: column;
       }
 
-      p {
-        font-size: 13px;
-        line-height: 1.7;
-        margin-bottom: 25px;
+      .hero-btn,
+      .hero-btn-outline {
+        padding: 12px 22px;
+        font-size: 12px;
       }
 
-      .hero-btn {
-        padding: 12px 23px;
-        font-size: 13px;
+      .hero-bottom-text {
+        right: auto;
+        bottom: 20px;
+        left: 4%;
+        font-size: 9px;
+        letter-spacing: 2px;
       }
     }
 
-    .membership-section {
-      padding: 55px 0;
+    .home-about {
+      padding: 60px 0;
 
-      .section-heading {
-        margin-bottom: 30px;
+      .about-content {
+        gap: 30px;
+      }
 
-        span {
-          font-size: 10px;
-        }
+      .about-image {
+        height: 280px;
+      }
 
+      .about-text {
         h2 {
-          font-size: 26px;
+          font-size: 30px;
         }
 
         p {
           font-size: 13px;
-          line-height: 1.7;
+        }
+      }
+    }
+
+    .home-cta {
+      padding: 70px 18px;
+
+      h2 {
+        font-size: 30px;
+        line-height: 1.3;
+      }
+
+      p {
+        font-size: 13px;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .cta-btn {
+        width: 100%;
+        max-width: 280px;
+      }
+    }
+
+    .membership-section {
+      padding: 60px 0;
+
+      .section-heading {
+        margin-bottom: 35px;
+
+        h2 {
+          font-size: 27px;
+          line-height: 1.3;
+        }
+
+        p {
+          font-size: 13px;
         }
       }
 
       .membership-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
         max-width: 430px;
         margin: 0 auto;
       }
 
       .membership-card {
-        padding: 24px;
+        padding: 25px;
 
         &:hover {
           transform: translateY(-4px);
@@ -427,7 +820,7 @@
           }
 
           h3 {
-            font-size: 19px;
+            font-size: 20px;
           }
 
           p {
@@ -443,69 +836,47 @@
             font-size: 26px;
           }
         }
-
-        .card-benefits {
-          h4 {
-            margin-bottom: 14px;
-          }
-
-          ul li {
-            font-size: 12px;
-            margin-bottom: 12px;
-          }
-        }
-
-        .membership-btn {
-          margin-top: 18px;
-        }
-      }
-    }
-
-    .home-footer {
-      padding: 18px 0;
-
-      p {
-        font-size: 11px;
       }
     }
   }
 }
 
+// ==========================================
 // EXTRA SMALL MOBILE
+// ==========================================
+
 @media (max-width: 380px) {
   .home-page {
-    .container {
-      width: 94%;
+    .home-hero h1 {
+      font-size: 29px;
     }
 
-    .home-hero {
-      padding: 50px 0;
-
-      h1 {
-        font-size: 27px;
+    .home-about {
+      .about-image {
+        height: 240px;
       }
 
-      p {
-        font-size: 12px;
+      .about-text h2 {
+        font-size: 26px;
       }
+    }
+
+    .home-cta h2 {
+      font-size: 26px;
     }
 
     .membership-section {
-      padding: 40px 0;
+      padding: 45px 0;
 
-      .section-heading {
-        h2 {
-          font-size: 23px;
-        }
+      .section-heading h2 {
+        font-size: 23px;
       }
 
       .membership-card {
-        padding: 19px;
+        padding: 20px;
 
-        .card-top {
-          h3 {
-            font-size: 17px;
-          }
+        .card-top h3 {
+          font-size: 18px;
         }
 
         .card-price h2 {

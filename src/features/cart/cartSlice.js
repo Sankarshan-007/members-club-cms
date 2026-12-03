@@ -38,12 +38,11 @@ export const fetchMemberCart = createAsyncThunk(
       }
 
       return cart;
-
     } catch (error) {
       return rejectWithValue(
         error.response?.data?.message ||
-        error.message ||
-        "Unable to fetch member cart"
+          error.message ||
+          "Unable to fetch member cart"
       );
     }
   }
@@ -75,12 +74,11 @@ export const saveMemberCart = createAsyncThunk(
       }
 
       return response.data;
-
     } catch (error) {
       return rejectWithValue(
         error.response?.data?.message ||
-        error.message ||
-        "Unable to save member cart"
+          error.message ||
+          "Unable to save member cart"
       );
     }
   }
@@ -95,7 +93,6 @@ const cartSlice = createSlice({
   initialState,
 
   reducers: {
-
     // Add item to Redux cart
     addToCart: (state, action) => {
       const selectedPlan = action.payload;
@@ -151,7 +148,6 @@ const cartSlice = createSlice({
     // Reset cart on logout
     resetCart: () => ({
       ...initialState,
-      cartItems: [],
     }),
   },
 
@@ -160,7 +156,6 @@ const cartSlice = createSlice({
   // ======================================
 
   extraReducers: (builder) => {
-
     builder
 
       // FETCH CART - PENDING

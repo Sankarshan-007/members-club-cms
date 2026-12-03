@@ -1,10 +1,23 @@
 .site-header {
-  position: relative;
-  z-index: 100;
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 1000;
   width: 100%;
-  background: #111111;
   padding: 15px 5%;
   color: #FFFFFF;
+  background: rgba(37, 11, 11, 0.85);
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+  border-bottom: 1px solid rgba(220, 38, 38, 0.87);
+  box-shadow: 0 8px 30px rgba(155, 27, 27, 0.15);
+  transition: padding 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.site-header.is-sticky {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  background: rgba(0, 0, 0, 0.96);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
 }
 .site-header .header-container {
   display: flex;
@@ -21,6 +34,7 @@
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  transition: color 0.3s ease;
 }
 .site-header .logo span {
   color: #DC2626;
@@ -37,10 +51,54 @@
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
-  transition: 0.3s ease;
+  transition: color 0.3s ease;
 }
-.site-header .header-nav a:hover {
+.site-header .header-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: #DC2626;
+  transition: width 0.3s ease;
+}
+.site-header .header-nav a:hover, .site-header .header-nav a.active {
   color: #DC2626;
+}
+.site-header .header-nav a:hover::after, .site-header .header-nav a.active::after {
+  width: 100%;
+}
+.site-header .header-nav .cart-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.site-header .header-nav .cart-link:hover {
+  color: #DC2626;
+}
+.site-header .header-nav .cart-link .cart-count {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
 }
 .site-header .header-user {
   display: flex;
@@ -60,6 +118,20 @@
   justify-content: center;
   font-size: 18px;
   font-weight: 700;
+  text-decoration: none;
+}
+.site-header .admin-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #DC2626;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.site-header .admin-label:hover, .site-header .admin-label.active {
+  color: #991B1B;
 }
 .site-header .logout-btn,
 .site-header .login-btn {
@@ -72,11 +144,12 @@
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  transition: 0.3s ease;
+  transition: background 0.3s ease, transform 0.3s ease;
 }
 .site-header .logout-btn:hover,
 .site-header .login-btn:hover {
   background: #991B1B;
+  transform: translateY(-2px);
 }
 .site-header .register-btn {
   display: inline-flex;
@@ -90,10 +163,11 @@
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  transition: 0.3s ease;
+  transition: background 0.3s ease, transform 0.3s ease;
 }
 .site-header .register-btn:hover {
   background: #991B1B;
+  transform: translateY(-2px);
 }
 .site-header .menu-toggle {
   display: none;
@@ -107,11 +181,17 @@
   border-radius: 6px;
   font-size: 22px;
   cursor: pointer;
+  transition: all 0.3s ease;
+}
+.site-header .menu-toggle:hover {
+  border-color: #DC2626;
+  color: #DC2626;
 }
 
 @media (max-width: 1100px) {
   .site-header {
-    padding: 15px 3%;
+    padding-left: 3%;
+    padding-right: 3%;
   }
   .site-header .header-container {
     gap: 18px;
@@ -129,7 +209,7 @@
   }
   .site-header .header-container {
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 0;
   }
   .site-header .logo {
     font-size: 22px;
@@ -137,36 +217,74 @@
   .site-header .menu-toggle {
     display: inline-flex;
     margin-left: auto;
+    position: relative;
+    z-index: 2;
   }
   .site-header .header-nav {
-    display: none;
+    display: flex;
     width: 100%;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    justify-content: flex-start;
     gap: 0;
     order: 3;
-    padding: 10px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    background: #000;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+    padding: 0 15px;
+    margin-top: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease, margin 0.3s ease, visibility 0.3s ease;
   }
   .site-header .header-nav a {
     width: 100%;
     padding: 12px 5px;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, color 0.3s ease;
+  }
+  .site-header .header-nav a::after {
+    display: none;
   }
   .site-header .header-nav.active {
-    display: flex;
+    max-height: 500px;
+    opacity: 1;
+    visibility: visible;
+    padding: 10px 15px;
+    margin-top: 13px;
+  }
+  .site-header .header-nav.active a {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .site-header .header-nav .cart-link {
+    width: 40px;
+    height: 40px;
+    margin: 5px 0;
   }
   .site-header .header-user {
-    display: none;
+    display: flex;
     width: 100%;
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
     order: 4;
-    padding: 15px 0 5px;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    background: #000;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+    padding: 0 15px;
+    transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease, visibility 0.3s ease;
   }
   .site-header .header-user.active {
-    display: flex;
+    max-height: 250px;
+    opacity: 1;
+    visibility: visible;
+    padding: 15px;
   }
   .site-header .header-user .member-avatar {
     align-self: flex-start;
@@ -195,6 +313,16 @@
   }
   .site-header .header-user {
     font-size: 13px;
+  }
+}
+#membership-plans {
+  scroll-margin-top: 100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header * {
+    transition-duration: 0.01ms !important;
   }
 }
 
