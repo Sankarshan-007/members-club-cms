@@ -14,6 +14,26 @@ import "../assets/css/dashboard.css";
 const MEMBER_API = "http://localhost:3000/members";
 const PLAN_API = "http://localhost:3000/plans";
 const PAGE_API = "http://localhost:3000/pages";
+const SETTINGS_API = "http://localhost:3000/siteSettings";
+
+const defaultSiteSettings = {
+  logoUrl: "",
+  brandName: "Member",
+  brandHighlight: "Club",
+  footerDescription:
+    "More than just a club. Discover exciting events, great music and unforgettable experiences with us.",
+  quickLinks: [
+    { label: "Home", url: "/" },
+    { label: "About Us", url: "/about" },
+    { label: "Shopping Cart", url: "/cart" },
+    { label: "Become a Member", url: "/register" },
+    { label: "Login", url: "/login" },
+  ],
+  contactEmail: "hello@memberclub.demo",
+  contactPhone: "+91 98765 43210",
+  contactAddress: "Kolkata, West Bengal, India",
+  copyrightText: "All Rights Reserved.",
+};
 
 const defaultHomeContent = {
   slug: "home",
@@ -142,6 +162,11 @@ const AdminDashboard = () => {
   const [pageLoading, setPageLoading] = useState(true);
   const [pageSaving, setPageSaving] = useState(false);
 
+  // Website logo and footer settings
+  const [siteSettings, setSiteSettings] = useState(defaultSiteSettings);
+  const [settingsLoading, setSettingsLoading] = useState(true);
+  const [settingsSaving, setSettingsSaving] = useState(false);
+
   // General messages
   const [message, setMessage] = useState("");
 
@@ -177,6 +202,28 @@ const AdminDashboard = () => {
     }
   };
 
+  // Fetch website logo and footer settings
+  const fetchSiteSettings = async () => {
+    try {
+      setSettingsLoading(true);
+      const response = await axios.get(SETTINGS_API);
+      const savedSettings = response.data[0];
+
+      setSiteSettings({
+        ...defaultSiteSettings,
+        ...(savedSettings || {}),
+        quickLinks: Array.isArray(savedSettings?.quickLinks)
+          ? savedSettings.quickLinks
+          : defaultSiteSettings.quickLinks,
+      });
+    } catch (error) {
+      console.error(error);
+      setMessage("Unable to load website settings. Check your db.json.");
+    } finally {
+      setSettingsLoading(false);
+    }
+  };
+
   // Fetch Home and About content
   const fetchPages = async () => {
     try {
@@ -209,6 +256,7 @@ const AdminDashboard = () => {
     fetchMembers();
     fetchPlans();
     fetchPages();
+    fetchSiteSettings();
   }, []);
 
   // Active and archived members
@@ -525,6 +573,84 @@ const AdminDashboard = () => {
     }
   };
 
+  // Update a general website setting
+  const handleSettingsChange = (event) => {
+    const { name, value } = event.target;
+    setSiteSettings((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+  };
+
+  // Update one footer quick link
+  const handleQuickLinkChange = (index, field, value) => {
+    setSiteSettings((previous) => ({
+      ...previous,
+      quickLinks: (previous.quickLinks || []).map((link, linkIndex) =>
+        linkIndex === index ? { ...link, [field]: value } : link
+      ),
+    }));
+  };
+
+  // Add a footer quick link
+  const addQuickLink = () => {
+    setSiteSettings((previous) => ({
+      ...previous,
+      quickLinks: [
+        ...(previous.quickLinks || []),
+        { label: "", url: "" },
+      ],
+    }));
+  };
+
+  // Remove a footer quick link
+  const removeQuickLink = (index) => {
+    setSiteSettings((previous) => ({
+      ...previous,
+      quickLinks: (previous.quickLinks || []).filter(
+        (_, linkIndex) => linkIndex !== index
+      ),
+    }));
+  };
+
+  // Save website logo and footer settings
+  const saveSiteSettings = async (event) => {
+    event.preventDefault();
+
+    try {
+      setSettingsSaving(true);
+      const settingsData = {
+        ...siteSettings,
+        id: siteSettings.id || "1",
+        quickLinks: (siteSettings.quickLinks || []).filter(
+          (link) => link.label.trim() && link.url.trim()
+        ),
+      };
+
+      let response;
+      if (siteSettings.id) {
+        response = await axios.put(
+          `${SETTINGS_API}/${siteSettings.id}`,
+          settingsData
+        );
+      } else {
+        response = await axios.post(SETTINGS_API, settingsData);
+      }
+
+      setSiteSettings({
+        ...defaultSiteSettings,
+        ...response.data,
+        quickLinks: response.data.quickLinks || [],
+      });
+      setMessage("Website settings saved successfully.");
+    } catch (error) {
+      console.error(error);
+      setMessage("Unable to save website settings.");
+    } finally {
+      setSettingsSaving(false);
+    }
+  };
+
   const updateContentField = (setContent, field, value) => {
     setContent((previous) => ({
       ...previous,
@@ -584,6 +710,7 @@ const AdminDashboard = () => {
     { id: "plans", label: "Membership Plans", icon: "◇" },
     { id: "home-content", label: "Home Content", icon: "⌂" },
     { id: "about-content", label: "About Content", icon: "ⓘ" },
+    { id: "site-settings", label: "Website Settings", icon: "⚙" },
   ];
 
   const changeTab = (tab) => {
@@ -746,6 +873,7 @@ return (
                     fetchMembers();
                     fetchPlans();
                     fetchPages();
+                    fetchSiteSettings();
                   }}
                 >
                   Refresh Data
@@ -1603,6 +1731,226 @@ return (
                     </button>
                   </div>
                 </>
+              )}
+            </section>
+          )}
+
+          {/* WEBSITE SETTINGS */}
+          {activeTab === "site-settings" && (
+            <section className="dashboard-section">
+              <div className="section-intro">
+                <div>
+                  <h2>Website Settings</h2>
+                  <p>Manage the header logo, brand name and footer information.</p>
+                </div>
+                <button
+                  type="button"
+                  className="primary-btn"
+                  onClick={fetchSiteSettings}
+                  disabled={settingsLoading}
+                >
+                  {settingsLoading ? "Loading..." : "Reload Settings"}
+                </button>
+              </div>
+
+              {settingsLoading ? (
+                <p className="table-message">Loading website settings...</p>
+              ) : (
+                <form onSubmit={saveSiteSettings}>
+                  <div className="dashboard-panel">
+                    <div className="panel-heading">
+                      <div>
+                        <h3>Header Logo & Brand</h3>
+                        <p>Enter an image URL to replace the text logo. Leave it empty to show the brand name.</p>
+                      </div>
+                    </div>
+
+                    <div className="form-grid">
+                      <div className="dashboard-field">
+                        <label htmlFor="settings-logo-url">Logo Image URL</label>
+                        <input
+                          id="settings-logo-url"
+                          type="url"
+                          name="logoUrl"
+                          value={siteSettings.logoUrl || ""}
+                          onChange={handleSettingsChange}
+                          placeholder="https://example.com/logo.png"
+                        />
+                      </div>
+                      <div className="dashboard-field">
+                        <label htmlFor="settings-brand-name">Brand Name</label>
+                        <input
+                          id="settings-brand-name"
+                          type="text"
+                          name="brandName"
+                          value={siteSettings.brandName || ""}
+                          onChange={handleSettingsChange}
+                        />
+                      </div>
+                      <div className="dashboard-field">
+                        <label htmlFor="settings-brand-highlight">Brand Highlight</label>
+                        <input
+                          id="settings-brand-highlight"
+                          type="text"
+                          name="brandHighlight"
+                          value={siteSettings.brandHighlight || ""}
+                          onChange={handleSettingsChange}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="logo-preview">
+                      <span>Header Logo Preview</span>
+                      {siteSettings.logoUrl ? (
+                        <img
+                          className="header-logo-image"
+                          src={siteSettings.logoUrl}
+                          alt="Website logo preview"
+                          onError={(event) => {
+                            event.currentTarget.style.display = "none";
+                          }}
+                        />
+                      ) : (
+                        <h2 className="logo-text-preview">
+                          {siteSettings.brandName}
+                          <span>{siteSettings.brandHighlight}</span>
+                        </h2>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="dashboard-panel">
+                    <div className="panel-heading">
+                      <div>
+                        <h3>Footer Description</h3>
+                        <p>Update the short description displayed under the footer brand.</p>
+                      </div>
+                    </div>
+                    <div className="dashboard-field">
+                      <label htmlFor="footer-description">Description</label>
+                      <textarea
+                        id="footer-description"
+                        name="footerDescription"
+                        rows={4}
+                        value={siteSettings.footerDescription || ""}
+                        onChange={handleSettingsChange}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="dashboard-panel">
+                    <div className="panel-heading">
+                      <div>
+                        <h3>Footer Quick Links</h3>
+                        <p>Add, edit or remove the links displayed in the footer.</p>
+                      </div>
+                      <button type="button" className="primary-btn" onClick={addQuickLink}>
+                        Add Quick Link
+                      </button>
+                    </div>
+
+                    {(siteSettings.quickLinks || []).length === 0 ? (
+                      <p className="table-message">No quick links added yet.</p>
+                    ) : (
+                      <div className="form-grid">
+                        {(siteSettings.quickLinks || []).map((link, index) => (
+                          <div className="dashboard-panel" key={`quick-link-${index}`}>
+                            <div className="panel-heading">
+                              <h3>Quick Link {index + 1}</h3>
+                              <button
+                                type="button"
+                                className="action-btn delete-btn"
+                                onClick={() => removeQuickLink(index)}
+                              >
+                                Remove
+                              </button>
+                            </div>
+                            <div className="dashboard-field">
+                              <label htmlFor={`quick-link-label-${index}`}>Link Label</label>
+                              <input
+                                id={`quick-link-label-${index}`}
+                                type="text"
+                                value={link.label || ""}
+                                onChange={(event) =>
+                                  handleQuickLinkChange(index, "label", event.target.value)
+                                }
+                              />
+                            </div>
+                            <div className="dashboard-field">
+                              <label htmlFor={`quick-link-url-${index}`}>Link URL</label>
+                              <input
+                                id={`quick-link-url-${index}`}
+                                type="text"
+                                value={link.url || ""}
+                                onChange={(event) =>
+                                  handleQuickLinkChange(index, "url", event.target.value)
+                                }
+                                placeholder="/about"
+                              />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="dashboard-panel">
+                    <div className="panel-heading">
+                      <div>
+                        <h3>Footer Contact Details</h3>
+                        <p>Update the contact information shown in the footer.</p>
+                      </div>
+                    </div>
+                    <div className="form-grid">
+                      <div className="dashboard-field">
+                        <label htmlFor="footer-email">Contact Email</label>
+                        <input
+                          id="footer-email"
+                          type="email"
+                          name="contactEmail"
+                          value={siteSettings.contactEmail || ""}
+                          onChange={handleSettingsChange}
+                        />
+                      </div>
+                      <div className="dashboard-field">
+                        <label htmlFor="footer-phone">Contact Phone</label>
+                        <input
+                          id="footer-phone"
+                          type="text"
+                          name="contactPhone"
+                          value={siteSettings.contactPhone || ""}
+                          onChange={handleSettingsChange}
+                        />
+                      </div>
+                      <div className="dashboard-field">
+                        <label htmlFor="footer-address">Contact Address</label>
+                        <input
+                          id="footer-address"
+                          type="text"
+                          name="contactAddress"
+                          value={siteSettings.contactAddress || ""}
+                          onChange={handleSettingsChange}
+                        />
+                      </div>
+                      <div className="dashboard-field">
+                        <label htmlFor="footer-copyright">Copyright Text</label>
+                        <input
+                          id="footer-copyright"
+                          type="text"
+                          name="copyrightText"
+                          value={siteSettings.copyrightText || ""}
+                          onChange={handleSettingsChange}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="content-save-row">
+                    <button type="submit" className="primary-btn" disabled={settingsSaving}>
+                      {settingsSaving ? "Saving..." : "Save Website Settings"}
+                    </button>
+                  </div>
+                </form>
               )}
             </section>
           )}

@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -16,6 +17,13 @@ const Header = () => {
 
   // Sticky header state
   const [isSticky, setIsSticky] = useState(false);
+
+  // Website settings
+  const [siteSettings, setSiteSettings] = useState({
+    logoUrl: "",
+    brandName: "Member",
+    brandHighlight: "Club",
+  });
 
   // Member session
   const [member, setMember] = useState(() => {
@@ -53,6 +61,34 @@ const Header = () => {
   const closeMenu = () => {
     setMenuOpen(false);
   };
+
+  // Fetch website settings
+  useEffect(() => {
+    const fetchSiteSettings = async () => {
+      try {
+        const response = await fetch(
+          "http://localhost:3000/siteSettings"
+        );
+
+        if (!response.ok) {
+          throw new Error("Unable to fetch website settings");
+        }
+
+        const data = await response.json();
+
+        if (data.length > 0) {
+          setSiteSettings((previous) => ({
+            ...previous,
+            ...data[0],
+          }));
+        }
+      } catch (error) {
+        console.error("Website settings error:", error);
+      }
+    };
+
+    fetchSiteSettings();
+  }, []);
 
   // Update login sessions
   useEffect(() => {
@@ -155,9 +191,21 @@ const Header = () => {
   return (
     <header className={`site-header ${isSticky ? "is-sticky" : ""}`}>
       <div className="header-container">
-        {/* Logo */}
+
+        {/* Dynamic Logo */}
         <Link to="/" className="logo" onClick={closeMenu}>
-          Member<span>Club</span>
+          {siteSettings.logoUrl ? (
+            <img
+              src={siteSettings.logoUrl}
+              alt={`${siteSettings.brandName} ${siteSettings.brandHighlight}`}
+              className="header-logo-image"
+            />
+          ) : (
+            <>
+              {siteSettings.brandName}
+              <span>{siteSettings.brandHighlight}</span>
+            </>
+          )}
         </Link>
 
         {/* Mobile Menu Toggle */}
@@ -234,7 +282,6 @@ const Header = () => {
                 </Link>
               )}
 
-              {/* Admin Label */}
               {/* Admin Dashboard Link */}
               {admin && (
                 <Link

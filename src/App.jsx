@@ -4,6 +4,7 @@ import "./assets/css/main.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 // Components
+import ScrollToTop from "./components/ScrollToTop";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./components/Home";
@@ -23,6 +24,7 @@ import AIAssistant from "./components/AIAssistant";
 const App = () => {
   return (
     <BrowserRouter>
+    <ScrollToTop />
       <Header />
 
       <Routes>

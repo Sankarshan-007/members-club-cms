@@ -150,6 +150,21 @@
           "price": 999,
           "duration": "/ year",
           "quantity": 3
+        },
+        {
+          "name": "Regular Clubing",
+          "category": "STANDARD",
+          "color": "green",
+          "price": 499,
+          "duration": "/ year",
+          "description": "Start your membership journey with essential member benefits.",
+          "benefits": [
+            "Basic Membership Access",
+            "Great Dining",
+            "Card can be use only 3 times"
+          ],
+          "id": "RTr_XlFRjxI",
+          "quantity": 1
         }
       ],
       "id": "aFMVUN1t0c8"
@@ -227,7 +242,25 @@
     },
     {
       "memberId": "Whh4m3pKbT4",
-      "items": [],
+      "items": [
+        {
+          "id": "2",
+          "name": "Deluxe Silver Card",
+          "category": "DELUXE",
+          "color": "silver",
+          "description": "Get additional benefits and enjoy more as a valued member.",
+          "benefits": [
+            "Dedicated Member Support",
+            "Special Member Discounts",
+            "Early Access",
+            "Additional Benefits",
+            "Card can be use only 3 times"
+          ],
+          "price": 1999,
+          "duration": "/ year",
+          "quantity": 1
+        }
+      ],
       "id": "2DQHN3sAhcM"
     }
   ],
@@ -551,6 +584,41 @@
       "subtitle": "More than just a club",
       "description": "MemberClub brings people together through music, exciting events and exclusive membership experiences.",
       "image": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85"
+    }
+  ],
+  "siteSettings": [
+    {
+      "logoUrl": "",
+      "brandName": "Member",
+      "brandHighlight": "Club",
+      "footerDescription": "More than just a club. Discover exciting events, great music and unforgettable experiences with us.",
+      "quickLinks": [
+        {
+          "label": "Home",
+          "url": "/"
+        },
+        {
+          "label": "About Us",
+          "url": "/about"
+        },
+        {
+          "label": "Shopping Cart",
+          "url": "/cart"
+        },
+        {
+          "label": "Become a Member",
+          "url": "/register"
+        },
+        {
+          "label": "Login",
+          "url": "/login"
+        }
+      ],
+      "contactEmail": "hello@memberclub.demo",
+      "contactPhone": "+91 98765 43210",
+      "contactAddress": "Kolkata, West Bengal, India",
+      "copyrightText": "All Rights Reserved & Developed By Sankarshan.",
+      "id": "1"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
