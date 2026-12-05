@@ -42,12 +42,62 @@ const defaultHomeContent = {
 
 const defaultAboutContent = {
   slug: "about",
-  title: "About MemberClub",
-  subtitle: "More than just a club",
-  description:
-    "MemberClub brings people together through music, exciting events and exclusive membership experiences.",
-  image:
-    "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85",
+
+  // Hero Section
+  heroTag: "WELCOME TO MEMBERCLUB",
+  heroTitle: "Where The Night",
+  heroHighlight: " Comes Alive.",
+  heroDescription:
+    "More than just a club. It's a community where music, energy and unforgettable experiences come together.",
+  heroButtonText: "Discover Our Story",
+  heroButtonLink: "#about-story",
+  heroImage:
+    "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3",
+  heroImageTag: "FEEL THE ENERGY",
+  heroImageTitle: "Make Every Night Count.",
+
+  // Story Section
+  storyImage:
+    "https://images.unsplash.com/photo-1514525253161-7a46d19cd819",
+  storyTag: "WHO WE ARE",
+  storyTitle: "Not Just A Club. It's A",
+  storyHighlight: " Feeling.",
+  storyDescription:
+    "MemberClub is built for people who love music, nightlife and connecting with others. We bring people together through exciting events, exclusive experiences and unforgettable memories.",
+  storySecondDescription:
+    "From energetic DJ nights to special member events, there's always something happening at MemberClub.",
+
+  // Features Section
+  featureTag: "THE MEMBERCLUB EXPERIENCE",
+  featureTitle: "More Than You",
+  featureHighlight: " Expect.",
+  features: [
+    {
+      number: "01",
+      title: "Exclusive Events",
+      description:
+        "Enjoy special parties, live performances and member-only events.",
+    },
+    {
+      number: "02",
+      title: "Great Music",
+      description:
+        "Experience unforgettable nights with amazing music and DJs.",
+    },
+    {
+      number: "03",
+      title: "Our Community",
+      description:
+        "Connect with people, make friends and become part of something special.",
+    },
+  ],
+
+  // CTA Section
+  ctaTitle: "Ready To Join The",
+  ctaHighlight: " Experience?",
+  ctaDescription: "Your next unforgettable night starts here.",
+  ctaButtonText: "Become A Member",
+  ctaButtonLink: "/register",
 };
 
 const AdminDashboard = () => {
@@ -479,6 +529,50 @@ const AdminDashboard = () => {
     setContent((previous) => ({
       ...previous,
       [field]: value,
+    }));
+  };
+
+  // Update an individual About feature card
+  const updateAboutFeature = (index, field, value) => {
+    setAboutContent((previous) => ({
+      ...previous,
+      features: (previous.features || []).map((feature, featureIndex) =>
+        featureIndex === index
+          ? { ...feature, [field]: value }
+          : feature
+      ),
+    }));
+  };
+
+  // Add a new About feature card
+  const addAboutFeature = () => {
+    setAboutContent((previous) => {
+      const currentFeatures = previous.features || [];
+
+      return {
+        ...previous,
+        features: [
+          ...currentFeatures,
+          {
+            number: String(currentFeatures.length + 1).padStart(2, "0"),
+            title: "",
+            description: "",
+          },
+        ],
+      };
+    });
+  };
+
+  // Remove an About feature card
+  const removeAboutFeature = (index) => {
+    setAboutContent((previous) => ({
+      ...previous,
+      features: (previous.features || [])
+        .filter((_, featureIndex) => featureIndex !== index)
+        .map((feature, featureIndex) => ({
+          ...feature,
+          number: String(featureIndex + 1).padStart(2, "0"),
+        })),
     }));
   };
 
@@ -1323,49 +1417,192 @@ return (
               <div className="section-intro">
                 <div>
                   <h2>About Page Content</h2>
-                  <p>Edit the main information displayed on your About page.</p>
+                  <p>Edit all sections displayed on your About page.</p>
                 </div>
               </div>
 
               {pageLoading ? (
                 <p className="table-message">Loading page content...</p>
               ) : (
-                <div className="dashboard-panel">
-                  <div className="panel-heading">
-                    <div>
-                      <h3>About Page Information</h3>
-                      <p>Update the title, subtitle, description and image.</p>
+                <>
+                  {/* HERO SECTION */}
+                  <div className="dashboard-panel">
+                    <div className="panel-heading">
+                      <div>
+                        <h3>Hero Section</h3>
+                        <p>Edit the main banner of the About page.</p>
+                      </div>
+                    </div>
+
+                    <div className="form-grid">
+                      {pageField("Hero Tag", "heroTag", aboutContent, setAboutContent)}
+                      {pageField("Main Heading", "heroTitle", aboutContent, setAboutContent)}
+                      {pageField("Highlighted Heading", "heroHighlight", aboutContent, setAboutContent)}
+                      {pageField("Hero Image URL", "heroImage", aboutContent, setAboutContent)}
+                      {pageField("Image Tag", "heroImageTag", aboutContent, setAboutContent)}
+                      {pageField("Image Caption", "heroImageTitle", aboutContent, setAboutContent)}
+                      {pageField("Button Text", "heroButtonText", aboutContent, setAboutContent)}
+                      {pageField("Button Link", "heroButtonLink", aboutContent, setAboutContent)}
+                      {pageField("Hero Description", "heroDescription", aboutContent, setAboutContent, true)}
+                    </div>
+
+                    {aboutContent.heroImage && (
+                      <img
+                        className="content-image-preview"
+                        src={aboutContent.heroImage}
+                        alt="About hero preview"
+                      />
+                    )}
+                  </div>
+
+                  {/* STORY SECTION */}
+                  <div className="dashboard-panel">
+                    <div className="panel-heading">
+                      <div>
+                        <h3>Story Section</h3>
+                        <p>Edit the About story and its image.</p>
+                      </div>
+                    </div>
+
+                    <div className="form-grid">
+                      {pageField("Section Tag", "storyTag", aboutContent, setAboutContent)}
+                      {pageField("Main Heading", "storyTitle", aboutContent, setAboutContent)}
+                      {pageField("Highlighted Heading", "storyHighlight", aboutContent, setAboutContent)}
+                      {pageField("Image URL", "storyImage", aboutContent, setAboutContent)}
+                      {pageField("First Paragraph", "storyDescription", aboutContent, setAboutContent, true)}
+                      {pageField("Second Paragraph", "storySecondDescription", aboutContent, setAboutContent, true)}
+                    </div>
+
+                    {aboutContent.storyImage && (
+                      <img
+                        className="content-image-preview"
+                        src={aboutContent.storyImage}
+                        alt="About story preview"
+                      />
+                    )}
+                  </div>
+
+                  {/* FEATURES SECTION */}
+                  <div className="dashboard-panel">
+                    <div className="panel-heading">
+                      <div>
+                        <h3>Features Section</h3>
+                        <p>Edit the section heading and individual feature cards.</p>
+                      </div>
+                    </div>
+
+                    <div className="form-grid">
+                      {pageField("Section Tag", "featureTag", aboutContent, setAboutContent)}
+                      {pageField("Main Heading", "featureTitle", aboutContent, setAboutContent)}
+                      {pageField("Highlighted Heading", "featureHighlight", aboutContent, setAboutContent)}
+                    </div>
+
+                    <div className="panel-heading">
+                      <div>
+                        <h3>Feature Cards</h3>
+                        <p>Add, edit or remove feature cards.</p>
+                      </div>
+                      <button
+                        type="button"
+                        className="primary-btn"
+                        onClick={addAboutFeature}
+                      >
+                        Add Feature
+                      </button>
+                    </div>
+
+                    <div className="form-grid">
+                      {(aboutContent.features || []).map((feature, index) => (
+                        <div className="dashboard-panel" key={index}>
+                          <div className="panel-heading">
+                            <div>
+                              <h3>Feature {index + 1}</h3>
+                            </div>
+                            <button
+                              type="button"
+                              className="action-btn delete-btn"
+                              onClick={() => removeAboutFeature(index)}
+                            >
+                              Remove
+                            </button>
+                          </div>
+
+                          <div className="dashboard-field">
+                            <label htmlFor={`about-feature-number-${index}`}>
+                              Feature Number
+                            </label>
+                            <input
+                              id={`about-feature-number-${index}`}
+                              type="text"
+                              value={feature.number || ""}
+                              onChange={(event) =>
+                                updateAboutFeature(index, "number", event.target.value)
+                              }
+                            />
+                          </div>
+
+                          <div className="dashboard-field">
+                            <label htmlFor={`about-feature-title-${index}`}>
+                              Feature Title
+                            </label>
+                            <input
+                              id={`about-feature-title-${index}`}
+                              type="text"
+                              value={feature.title || ""}
+                              onChange={(event) =>
+                                updateAboutFeature(index, "title", event.target.value)
+                              }
+                            />
+                          </div>
+
+                          <div className="dashboard-field">
+                            <label htmlFor={`about-feature-description-${index}`}>
+                              Feature Description
+                            </label>
+                            <textarea
+                              id={`about-feature-description-${index}`}
+                              rows={3}
+                              value={feature.description || ""}
+                              onChange={(event) =>
+                                updateAboutFeature(index, "description", event.target.value)
+                              }
+                            />
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
 
-                  <div className="form-grid">
-                    {pageField("Page Title", "title", aboutContent, setAboutContent)}
-                    {pageField("Subtitle", "subtitle", aboutContent, setAboutContent)}
-                    {pageField("Image URL", "image", aboutContent, setAboutContent)}
-                    {pageField("Description", "description", aboutContent, setAboutContent, true)}
+                  {/* CTA SECTION */}
+                  <div className="dashboard-panel">
+                    <div className="panel-heading">
+                      <div>
+                        <h3>Call To Action Section</h3>
+                        <p>Edit the final promotional section.</p>
+                      </div>
+                    </div>
+
+                    <div className="form-grid">
+                      {pageField("Main Heading", "ctaTitle", aboutContent, setAboutContent)}
+                      {pageField("Highlighted Heading", "ctaHighlight", aboutContent, setAboutContent)}
+                      {pageField("Description", "ctaDescription", aboutContent, setAboutContent, true)}
+                      {pageField("Button Text", "ctaButtonText", aboutContent, setAboutContent)}
+                      {pageField("Button Link", "ctaButtonLink", aboutContent, setAboutContent)}
+                    </div>
                   </div>
 
-                  {aboutContent.image && (
-                    <img
-                      className="content-image-preview"
-                      src={aboutContent.image}
-                      alt="About page preview"
-                    />
-                  )}
-
+                  {/* SAVE ABOUT CONTENT */}
                   <div className="content-save-row">
                     <button
                       type="button"
                       className="primary-btn"
                       disabled={pageSaving}
-                      onClick={() =>
-                        savePageContent(aboutContent, setAboutContent)
-                      }
+                      onClick={() => savePageContent(aboutContent, setAboutContent)}
                     >
                       {pageSaving ? "Saving..." : "Save About Content"}
                     </button>
                   </div>
-                </div>
+                </>
               )}
             </section>
           )}

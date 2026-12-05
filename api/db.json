@@ -97,6 +97,12 @@
       "email": "admin1@example.com",
       "password": "12345678",
       "id": "vIBLU38iOog"
+    },
+    {
+      "name": "Rehan",
+      "email": "rehan.roy@mail.com",
+      "password": "12121212",
+      "id": "Whh4m3pKbT4"
     }
   ],
   "admins": [
@@ -122,7 +128,7 @@
             "Special Member Discounts",
             "Early Access",
             "Additional Benefits",
-            "Card can be used only 3 times"
+            "Card can be use only 3 times"
           ],
           "price": 1999,
           "duration": "/ year",
@@ -139,7 +145,7 @@
             "Member Notifications",
             "Standard Support",
             "Regular Updates",
-            "Card can be used only 3 times"
+            "Card can be use only 3 times"
           ],
           "price": 999,
           "duration": "/ year",
@@ -210,7 +216,7 @@
             "Special Member Discounts",
             "Early Access",
             "Additional Benefits",
-            "Card can be used only 3 times"
+            "Card can be use only 3 times"
           ],
           "price": 1999,
           "duration": "/ year",
@@ -218,6 +224,11 @@
         }
       ],
       "id": "3IxPDu_fAdU"
+    },
+    {
+      "memberId": "Whh4m3pKbT4",
+      "items": [],
+      "id": "2DQHN3sAhcM"
     }
   ],
   "comments": [
@@ -247,7 +258,7 @@
         "Exclusive Member Benefits",
         "Special Discounts",
         "Premium Access",
-        "Card can be used only 3 times"
+        "Card can be use only 3 times"
       ],
       "price": 2999,
       "duration": "/ year"
@@ -263,7 +274,7 @@
         "Special Member Discounts",
         "Early Access",
         "Additional Benefits",
-        "Card can be used only 3 times"
+        "Card can be use only 3 times"
       ],
       "price": 1999,
       "duration": "/ year"
@@ -279,7 +290,7 @@
         "Member Notifications",
         "Standard Support",
         "Regular Updates",
-        "Card can be used only 3 times"
+        "Card can be use only 3 times"
       ],
       "price": 999,
       "duration": "/ year"
@@ -294,7 +305,7 @@
       "benefits": [
         "Basic Membership Access",
         "Great Dining",
-        "Card can be used only 3 times"
+        "Card can be use only 3 times"
       ],
       "id": "RTr_XlFRjxI"
     }
@@ -451,6 +462,26 @@
       "status": "Confirmed",
       "createdAt": "2026-12-03T21:49:45.209Z",
       "id": "ezKIMfjRfto"
+    },
+    {
+      "memberId": "Whh4m3pKbT4",
+      "memberName": "Rehan",
+      "memberEmail": "rehan.roy@mail.com",
+      "items": [
+        {
+          "id": "RTr_XlFRjxI",
+          "name": "Regular Clubing",
+          "category": "STANDARD",
+          "color": "green",
+          "price": 499,
+          "quantity": 1
+        }
+      ],
+      "totalItems": 1,
+      "totalPrice": 499,
+      "status": "Confirmed",
+      "createdAt": "2026-12-05T08:32:06.141Z",
+      "id": "D9Gs1d7YIXU"
     }
   ],
   "pages": [
@@ -474,8 +505,48 @@
       "id": "1"
     },
     {
-      "id": "2",
       "slug": "about",
+      "heroTag": "WELCOME TO MEMBERCLUB",
+      "heroTitle": "Where The Night",
+      "heroHighlight": " Comes Alive.",
+      "heroDescription": "More than just a club. It's a community where music, energy and unforgettable experiences come together.",
+      "heroButtonText": "Discover Our Story",
+      "heroButtonLink": "#about-story",
+      "heroImage": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3",
+      "heroImageTag": "FEEL THE ENERGY",
+      "heroImageTitle": "Make Every Night Count.",
+      "storyImage": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819",
+      "storyTag": "WHO WE ARE",
+      "storyTitle": "Not Just A Club. It's A",
+      "storyHighlight": " Feeling.",
+      "storyDescription": "MemberClub is built for people who love music, nightlife and connecting with others. We bring people together through exciting events, exclusive experiences and unforgettable memories.",
+      "storySecondDescription": "From energetic DJ nights to special member events, there's always something happening at MemberClub.",
+      "featureTag": "THE MEMBERCLUB EXPERIENCE",
+      "featureTitle": "More Than You",
+      "featureHighlight": " Expect.",
+      "features": [
+        {
+          "number": "01",
+          "title": "Exclusive Events",
+          "description": "Enjoy special parties, live performances and member-only events."
+        },
+        {
+          "number": "02",
+          "title": "Great Music",
+          "description": "Experience unforgettable nights with amazing music and DJs."
+        },
+        {
+          "number": "03",
+          "title": "Our Community",
+          "description": "Connect with people, make friends and become part of something special."
+        }
+      ],
+      "ctaTitle": "Ready To Join The",
+      "ctaHighlight": " Experience?",
+      "ctaDescription": "Your next unforgettable night starts here.",
+      "ctaButtonText": "Become A Member",
+      "ctaButtonLink": "/register",
+      "id": "2",
       "title": "About MemberClub",
       "subtitle": "More than just a club",
       "description": "MemberClub brings people together through music, exciting events and exclusive membership experiences.",
